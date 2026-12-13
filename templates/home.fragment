@@ -1,0 +1,14 @@
+<section class="hero" id="basla" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <picture><source media="(max-width: 600px)" srcset="/assets/city-mobile.webp"><img id="hero-photo" src="/assets/city.webp" width="1850" height="1234" alt="" fetchpriority="high" decoding="async"></picture>
+        <canvas id="hero-fx" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-content">
+        <p class="micro hero-kicker">Şəxsi maliyyə</p>
+        <h1 id="hero-title" tabindex="-1" aria-label="Hər manatın hekayəsini bilin."><span class="headline-line">Hər manatın</span> <span class="headline-line">hekayəsini bilin.</span></h1>
+      </div>
+      <div class="hero-dock">
+        <a class="action hero-primary" href="/calculator" data-magnetic>Kalkulyatoru aç <i class="arrow" aria-hidden="true"></i></a>
+        <a class="explore" href="/features">İmkanlara bax <i class="arrow" aria-hidden="true"></i></a>
+      </div>
+    </section>

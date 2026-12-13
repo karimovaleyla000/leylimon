@@ -47,82 +47,18 @@ $('saveOpening').onclick=()=>{let n=parseMoney($('opening').value,true);if(n===n
 $('catList').onclick=e=>{let old=e.target.dataset.rename||e.target.dataset.catdelete;if(!old)return;let type=$('catType').value;if(e.target.dataset.rename){let n=prompt('Yeni kateqoriya adı:',old);if(n===null)return;n=n.trim();if(n===old)return;if(!n||data.categories[type].some(x=>x!==old&&x.toLocaleLowerCase('az')===n.toLocaleLowerCase('az')))return alert('Fərqli və boş olmayan ad daxil edin.');data.categories[type][data.categories[type].indexOf(old)]=n;data.transactions.forEach(t=>{if(t.type===type&&t.category===old)t.category=n});if(type==='expense')Object.values(data.limits).forEach(l=>{if(Object.hasOwn(l,old)){Object.defineProperty(l,n,{value:l[old],enumerable:true,writable:true,configurable:true});delete l[old]}})}else{if(!confirm('Kateqoriya silinsin? Əməliyyatları “Digər” kateqoriyasına köçürüləcək.'))return;data.categories[type]=data.categories[type].filter(x=>x!==old);data.transactions.forEach(t=>{if(t.type===type&&t.category===old)t.category='Digər'});if(type==='expense')Object.values(data.limits).forEach(l=>delete l[old])}save();render()};
 $('saveLimits').onclick=()=>{let l=Object.create(null);for(const el of document.querySelectorAll('[data-limit]')){if(!el.value.trim())continue;let n=parseMoney(el.value,true);if(n===null)return alert('Limitlər üçün düzgün, mənfi olmayan məbləğ daxil edin.');if(n)l[el.dataset.limit]=n}data.limits[$('month').value]=l;save();render();alert('Limitlər yadda saxlanıldı.')};
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('backup').onclick=()=>download('hesabim-ehtiyat.json',JSON.stringify(data,null,2),'application/json');$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());let valid=x&&x.version===1&&Number.isSafeInteger(x.opening)&&x.opening>=0&&['income','expense'].every(k=>Array.isArray(x.categories?.[k])&&x.categories[k].includes('Digər')&&x.categories[k].every(c=>typeof c==='string'&&c.length>0)&&new Set(x.categories[k]).size===x.categories[k].length)&&Array.isArray(x.transactions)&&x.transactions.every(t=>typeof t.id==='string'&&['income','expense'].includes(t.type)&&Number.isSafeInteger(t.amount)&&t.amount>0&&x.categories[t.type].includes(t.category)&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&typeof t.note==='string')&&x.limits&&typeof x.limits==='object'&&Object.values(x.limits).every(l=>l&&typeof l==='object'&&Object.values(l).every(v=>Number.isSafeInteger(v)&&v>0));if(!valid)throw Error();if(confirm('Cari məlumatlar ehtiyat nüsxədəki məlumatlarla əvəz edilsin?')){data=x;save();render();alert('Məlumatlar bərpa edildi.')}}catch{alert('Ehtiyat nüsxə düzgün deyil və ya oxunmadı.')}e.target.value=''};
-const themeKey = 'leylimon-theme';
-const landingTheme = $('landingTheme');
-const themeToggle = $('themeToggle');
-let selectedTheme = 'light';
-try {
-  if (localStorage.getItem(themeKey) === 'dark') selectedTheme = 'dark';
-} catch {}
-function applyTheme() {
-  const dark = selectedTheme === 'dark';
-  document.documentElement.dataset.theme = selectedTheme;
-  landingTheme.querySelector('.theme-label').textContent = dark ? 'Açıq rejim' : 'Tünd rejim';
-  themeToggle.textContent = dark ? '☀ Açıq rejim' : '☾ Tünd rejim';
-  landingTheme.setAttribute('aria-pressed', String(dark));
-  themeToggle.setAttribute('aria-pressed', String(dark));
-}
-function toggleTheme() {
-  selectedTheme = selectedTheme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(themeKey, selectedTheme); } catch {}
-  applyTheme();
-}
-landingTheme.onclick = themeToggle.onclick = toggleTheme;
-applyTheme();
-$('calculator').querySelector('a[href="#settings"]').addEventListener('click', () => { $('settings').open = true; });
 
-function setScreen(app, moveFocus = false, target = null) {
-  $('landing').hidden = app;
-  $('calculator').hidden = !app;
-  if ($('menuDialog').open) $('menuDialog').close();
-  if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-  else window.scrollTo({ top: 0, behavior: 'instant' });
-  if (moveFocus) {
-    if (app) history.replaceState(null, '', '#' + (target?.id || 'overview'));
-    const focusTarget = target || $(app ? 'overview' : 'hero-title');
-    focusTarget.setAttribute('tabindex', '-1');
-    focusTarget.focus({ preventScroll: true });
-    window.dispatchEvent(new CustomEvent('leylimon:screen', { detail: { target: app ? target : null } }));
-  }
-}
-
-document.querySelectorAll('[data-open-target]').forEach(link => {
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    setScreen(true, true, $(link.hash.slice(1)));
-  });
-});
-document.querySelectorAll('[data-open-app]').forEach(button => button.addEventListener('click', () => setScreen(true, true)));
-$('showLanding').onclick = () => {
-  history.replaceState(null, '', '#giris');
-  setScreen(false, true);
-};
-$('footerYear').textContent = new Date().getFullYear();
 function updateDemo(){let a=$('demoIncome').value.trim(),b=$('demoExpense').value.trim();if(!a&&!b){$('demoError').textContent='';$('demoResult').textContent='Qalıq: —';return}let income=a?parseMoney(a,true):0,expense=b?parseMoney(b,true):0;if(income===null||expense===null){$('demoError').textContent='Mənfi olmayan məbləğ daxil edin (ən çox iki onluq rəqəm).';$('demoResult').textContent='Qalıq: —';return}$('demoError').textContent='';$('demoResult').textContent='Qalıq: '+money(income-expense)}$('demoIncome').addEventListener('input',updateDemo);$('demoExpense').addEventListener('input',updateDemo);
 $('csv').onclick=()=>{let quote=v=>'"'+String(v).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';let rows=[['Tarix','Növ','Kateqoriya','Məbləğ (AZN)','Qeyd'],...data.transactions.map(t=>[t.date,t.type==='income'?'Mədaxil':'Məxaric',t.category,(t.amount/100).toFixed(2).replace('.',','),t.note])];download('emeliyyatlar.csv','\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8')};render();
 
-
-function showLinkedSection(initial = false) {
-  const section = location.hash.slice(1);
-  const aliases = {
-    problem: 'hell', 'icmal-numune': 'hell', kateqoriyalar: 'imkanlar',
-    hesabat: 'hell', faydalar: 'imkanlar', kimler: 'nece', muqayise: 'imkanlar',
-    telefon: 'nece', meslehet: 'nece', ehtiyat: 'mexfilik'
-  };
-  const target = $(Object.hasOwn(aliases, section) ? aliases[section] : section);
-  if (!target) return false;
-  if ($('landing').contains(target)) {
-    if (initial || $('landing').hidden) setScreen(false, !initial, target);
-    else if (target.id !== section) target.scrollIntoView({block:'start'});
-    return true;
-  }
-  if ($('calculator').contains(target)) {
-    if (target.id === 'settings') target.open = true;
-    if (initial || $('calculator').hidden) setScreen(true, !initial, target);
-    return true;
-  }
-  return false;
+const panelLinks = [...$('calculator').querySelectorAll('.navigation a')];
+function updatePanel() {
+  const activeHash = panelLinks.some(link => link.hash === location.hash) ? location.hash : '#overview';
+  if (activeHash === '#settings') $('settings').open = true;
+  panelLinks.forEach(link => {
+    if (link.hash === activeHash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
-if (!showLinkedSection(true)) setScreen(Array.isArray(data.transactions) && data.transactions.length > 0);
-window.addEventListener('hashchange', () => showLinkedSection());
+updatePanel();
+window.addEventListener('hashchange', updatePanel);

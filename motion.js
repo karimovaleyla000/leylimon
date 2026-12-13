@@ -1,8 +1,6 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const landing = document.getElementById('landing');
-  const calculator = document.getElementById('calculator');
   const hero = document.getElementById('basla');
   const masthead = document.getElementById('masthead');
   const intro = document.getElementById('intro');
@@ -13,7 +11,6 @@
   const canvas = document.getElementById('hero-fx');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const fine = matchMedia('(pointer: fine) and (hover: hover)');
-  const navLinks = [...calculator.querySelectorAll('.navigation a')];
   const activeWindow = 8000;
   let frame = 0;
   let pointer = null;
@@ -55,7 +52,9 @@
     root.classList.remove('cinema-intro');
   }
 
-  if (!landing.hidden && motion.matches && scrollY < 100) {
+  const fromThisSite = document.referrer && new URL(document.referrer).origin === location.origin;
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  if (root.dataset.page === 'home' && !fromThisSite && navigationType !== 'back_forward' && motion.matches && scrollY < 100) {
     buildHeadline();
     root.classList.add('cinema-intro');
     intro.hidden = false;
@@ -90,33 +89,18 @@
     dialog.classList.remove('closing-menu');
     trigger.setAttribute('aria-expanded', 'false');
   });
-  dialog.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const section = document.getElementById(link.hash.slice(1));
-    if (!section) return;
-    event.preventDefault();
-    closeMenu();
-    history.pushState(null, '', link.hash);
-    const target = link.hash === '#giris' ? masthead : section;
-    if (target === masthead) window.scrollTo({ top: 0, behavior: motion.matches ? 'smooth' : 'instant' });
-    else target.scrollIntoView({ block: 'start', behavior: motion.matches ? 'smooth' : 'instant' });
-    const heading = target.querySelector('h2') || target;
-    heading.setAttribute('tabindex', '-1');
-    heading.focus({ preventScroll: true });
-  }));
-
-  function updateNav(id) {
-    navLinks.forEach(link => {
-      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  updateNav(navLinks.some(link => link.hash === location.hash) ? location.hash.slice(1) : 'overview');
-  calculator.querySelector('.navigation').addEventListener('click', event => {
-    if (event.target.closest('a')) updateNav(event.target.closest('a').hash.slice(1));
+  // The links navigate normally. Close the overlay for cache/history restores.
+  window.addEventListener('pagehide', () => {
+    if (dialog.open) dialog.close();
+    stopIntro();
+  });
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    if (dialog.open) dialog.close();
+    resetPointer();
   });
 
-  const reveals = [...landing.querySelectorAll('.reveal')];
+  const reveals = [...document.querySelectorAll('.reveal')];
   let revealObserver;
   function watchReveals() {
     if (revealObserver || !motion.matches || !('IntersectionObserver' in window)) return;
@@ -149,10 +133,9 @@
 
   function paint(now) {
     frame = 0;
-    const landingVisible = !landing.hidden;
-    const heroBox = landingVisible ? hero.getBoundingClientRect() : null;
+    const heroBox = hero.getBoundingClientRect();
     const heroVisible = heroBox && heroBox.bottom > 0 && heroBox.top < innerHeight;
-    masthead.classList.toggle('is-scrolled', landingVisible && scrollY > 42);
+    masthead.classList.toggle('is-scrolled', scrollY > 42);
     let moving = false;
     if (pointer && motion.matches) {
       if (!tracked) tracked = { ...pointer };
@@ -216,28 +199,13 @@
       revealObserver = null;
       reveals.forEach(element => element.classList.remove('is-pending'));
       hero.style.removeProperty('--hero-scroll');
-      canvas.classList.remove('is-ready');
+      canvas?.classList.remove('is-ready');
     } else {
       watchReveals();
       refreshTexture();
     }
     queue();
   });
-  window.addEventListener('leylimon:screen', event => {
-    resetPointer();
-    stopIntro();
-    updateNav(event.detail.target?.id || 'overview');
-    if (!motion.matches) return;
-    intro.hidden = false;
-    intro.classList.add('is-switching');
-    introTimer = setTimeout(stopIntro, 465);
-    const target = !calculator.hidden ? calculator.querySelector('main') : hero.querySelector('.hero-content');
-    target.animate([{opacity:.35, clipPath:'inset(4% 0 6% 0)'},{opacity:1, clipPath:'inset(0)'}], {
-      duration:470, easing:'cubic-bezier(.18,.71,.21,1)'
-    });
-    if (!landing.hidden) refreshTexture();
-  });
-
   const vertex = `
     attribute vec2 position;
     varying vec2 uv;
@@ -327,7 +295,7 @@
   }
 
   function refreshTexture() {
-    if (!motion.matches || landing.hidden || !photo.complete || !photo.naturalWidth) return;
+    if (!motion.matches || !canvas || !photo?.complete || !photo.naturalWidth) return;
     try {
       sceneEffect ||= createEffect();
       sceneEffect?.load();
@@ -335,19 +303,19 @@
       queue();
     } catch {
       sceneEffect = null;
-      canvas.classList.remove('is-ready');
+      canvas?.classList.remove('is-ready');
     }
   }
-  canvas.addEventListener('webglcontextlost', event => {
+  canvas?.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     canvas.classList.remove('is-ready');
     sceneEffect = null;
   });
-  canvas.addEventListener('webglcontextrestored', () => {
+  canvas?.addEventListener('webglcontextrestored', () => {
     width = height = 0;
     refreshTexture();
   });
-  photo.addEventListener('load', refreshTexture);
+  photo?.addEventListener('load', refreshTexture);
   refreshTexture();
   queue();
 })();
