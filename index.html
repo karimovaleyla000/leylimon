@@ -304,12 +304,11 @@ const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
 const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function shift(m,n){let [y,x]=(m||today().slice(0,7)).split('-').map(Number),d=new Date(0);d.setFullYear(y,x-1+n,1);return String(d.getFullYear()).padStart(4,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')}
 const monthControl = $('month');
-const monthFormatter = new Intl.DateTimeFormat('az-AZ', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthNames = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
 function updateMonthLabel() {
   if (monthControl.type !== 'month') return;
-  const date = new Date(monthControl.value + '-01T00:00:00Z');
-  if (Number.isNaN(date.getTime())) return;
-  const label = monthFormatter.format(date);
+  const [year, month] = monthControl.value.split('-');
+  const label = monthNames[Number(month) - 1] + ' ' + year;
   $('monthLabel').textContent = label;
   monthControl.setAttribute('aria-label', 'Ay seçin — ' + label);
   monthControl.parentElement.classList.add('is-localized');
