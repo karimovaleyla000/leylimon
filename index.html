@@ -9,52 +9,68 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/reference.css">
 <script src="/theme.js"></script>
 <script defer src="/motion.js"></script>
 <script src="/legacy-links.js"></script>
 </head>
 <body>
-<!-- Photography: Unsplash, photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
+<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
 <div id="intro" class="intro" hidden aria-hidden="true">
-  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-stem" d="M7 5h13L10 24H2z"/><path class="logo-foot" d="M19 16h14l-5 11H12z"/></svg><span>Leylimon</span></div>
+  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-foot" d="M8 26 30 22" fill="none" stroke="#ff947b" stroke-width="8" stroke-linecap="round"/><path class="logo-stem" d="M7 25 21 6" fill="none" stroke="#9f85ff" stroke-width="8" stroke-linecap="round"/></svg><span>Leylimon</span></div>
 </div>
 <div id="cursor" class="cursor" aria-hidden="true"><i></i></div>
 <div id="giris"></div>
 <header id="masthead" class="masthead">
   <a class="brand" href="/" aria-label="Leylimon — ana səhifə" aria-current="page"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a>
-  <nav class="quick-nav" aria-label="Səhifələr"><a href="/features">İmkanlar</a><a href="/how-it-works">Necə işləyir</a><a href="/calculator">Kalkulyator</a><a href="/privacy">Məxfilik</a></nav>
-  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
+  <nav class="quick-nav" aria-label="Səhifələr"><a href="/" aria-current="page">Ana səhifə</a><a href="/about">Haqqımızda</a><a href="/features">İmkanlar</a><a href="/calculator">Kalkulyator</a><a href="/privacy">Məxfilik</a><a href="/faq">Suallar</a><a href="/contact">Əlaqə</a></nav>
+  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator">Paneli aç <i class="arrow" aria-hidden="true"></i></a><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
 </header>
 <dialog id="menuDialog" class="menu-dialog" aria-label="Əsas menyu">
   <div class="menu-head"><a class="brand" href="/" aria-label="Leylimon — ana səhifə" aria-current="page"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a><button type="button" id="menuClose" class="menu-trigger">Bağla <i aria-hidden="true"></i></button></div>
   <div class="menu-content">
     <nav id="landingNav" aria-label="Əsas səhifələr"><a href="/" aria-current="page"><span>Ana səhifə</span><i class="arrow" aria-hidden="true"></i></a><a href="/about"><span>Haqqımızda</span><i class="arrow" aria-hidden="true"></i></a><a href="/features"><span>İmkanlar</span><i class="arrow" aria-hidden="true"></i></a><a href="/how-it-works"><span>Necə işləyir</span><i class="arrow" aria-hidden="true"></i></a><a href="/calculator"><span>Kalkulyator</span><i class="arrow" aria-hidden="true"></i></a><a href="/privacy"><span>Məxfilik</span><i class="arrow" aria-hidden="true"></i></a><a href="/faq"><span>Suallar</span><i class="arrow" aria-hidden="true"></i></a><a href="/contact"><span>Əlaqə</span><i class="arrow" aria-hidden="true"></i></a></nav>
-    <figure class="menu-photo"><img src="/assets/street.webp" width="820" height="1026" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="menu-photo"><img src="/assets/velvet-city.webp" width="1750" height="1167" alt="" loading="lazy" decoding="async"></figure>
   </div>
 </dialog>
 <main class="landing-main">
-<section class="hero" id="basla" aria-labelledby="hero-title">
-      <div class="hero-media">
-        <picture><source media="(max-width: 600px)" srcset="/assets/city-mobile.webp"><img id="hero-photo" src="/assets/city.webp" width="1850" height="1234" alt="" fetchpriority="high" decoding="async"></picture>
-        <canvas id="hero-fx" aria-hidden="true"></canvas>
+<section class="hero reference-hero brand-hero" id="basla" aria-labelledby="hero-title">
+  <div class="hero-media brand-backdrop">
+    <picture><source media="(max-width: 710px)" srcset="/assets/velvet-city-mobile.webp"><img id="hero-photo" src="/assets/velvet-city.webp" width="1750" height="1167" alt="" fetchpriority="high" decoding="async"></picture>
+    <canvas id="hero-fx" aria-hidden="true"></canvas>
+  </div>
+  <div class="brand-atmosphere" aria-hidden="true"></div>
+  <div class="brand-portrait" data-depth aria-hidden="true"><img src="/assets/phone-portrait.webp" width="1050" height="1320" alt="" fetchpriority="high" decoding="async"></div>
+  <svg class="light-ribbon home-ribbon" viewBox="0 0 1440 740" fill="none" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="home-ribbon"><stop stop-color="#9270ff" stop-opacity="0"/><stop offset=".3" stop-color="#a875fc"/><stop offset=".56" stop-color="#fc78be"/><stop offset=".82" stop-color="#ff9b87"/><stop offset="1" stop-color="#49cbbd" stop-opacity=".35"/></linearGradient></defs><path d="M-90 555C122 406 237 596 483 449C704 314 850 390 1022 359C1190 329 1391 215 1413 294C1440 385 1353 408 1321 476C1294 533 1404 555 1510 502" stroke="url(#home-ribbon)" stroke-width="2.1"/></svg>
+  <div class="reference-copy">
+    <p class="reference-badge"><span aria-hidden="true"></span>Şəxsi maliyyə platforması</p>
+    <h1 id="hero-title" aria-label="Maliyyəni asan idarə et, hədəflərinə yaxınlaş."><span class="headline-line">Maliyyəni</span> <span class="headline-line">asan idarə et,</span> <span class="headline-line">hədəflərinə</span> <span class="headline-line chromatic">yaxınlaş</span></h1>
+    <p class="reference-lead">Gəlir, xərclər və büdcəni bir yerdə izlə.</p>
+    <div class="reference-actions"><a class="action hero-primary" href="/calculator" data-magnetic>İndi başla <i class="arrow" aria-hidden="true"></i></a><a class="play-link" href="/how-it-works"><span aria-hidden="true"></span>Necə işləyir?</a></div>
+  </div>
+  <div class="hero-data" aria-label="Nümunə maliyyə icmalı">
+    <a href="/calculator#budget-panel" class="glass-card snapshot budget-snapshot" data-depth>
+      <div class="snapshot-head"><div><h2>Aylıq büdcə</h2><small>Nümunə</small></div><i class="arrow" aria-hidden="true"></i></div>
+      <div class="budget-chart"><div class="budget-ring"><strong>72%</strong></div><ul><li>Xərclər</li><li>Yığım</li><li>Qalan</li></ul></div>
+    </a>
+    <a href="/calculator#operation-list" class="glass-card snapshot expense-snapshot" data-depth>
+      <div class="snapshot-head"><div><h2>Son xərclər</h2><small>Nümunə</small></div><i class="arrow" aria-hidden="true"></i></div>
+      <div class="expense-lines">
+        <div><span class="mini-symbol" aria-hidden="true">♧</span><span>Ərzaq</span><b>24,50 ₼</b></div>
+        <div><span class="mini-symbol" aria-hidden="true">↔</span><span>Nəqliyyat</span><b>7,00 ₼</b></div>
+        <div><span class="mini-symbol" aria-hidden="true">◇</span><span>Alış-veriş</span><b>36,90 ₼</b></div>
       </div>
-      <div class="hero-content">
-        <p class="micro hero-kicker">Şəxsi maliyyə</p>
-        <h1 id="hero-title" tabindex="-1" aria-label="Hər manatın hekayəsini bilin."><span class="headline-line">Hər manatın</span> <span class="headline-line">hekayəsini bilin.</span></h1>
-      </div>
-      <div class="hero-dock">
-        <a class="action hero-primary" href="/calculator" data-magnetic>Kalkulyatoru aç <i class="arrow" aria-hidden="true"></i></a>
-        <a class="explore" href="/features">İmkanlara bax <i class="arrow" aria-hidden="true"></i></a>
-      </div>
-    </section>
+    </a>
+  </div>
+  <div class="reference-tiles" aria-label="Əsas imkanlar">
+    <a href="/calculator#operation-list" class="glass-card reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-5m7 5V8m7 12V4"/><circle cx="5" cy="9" r="1"/></svg></span><span class="tile-copy"><strong>Gəlir və xərclər</strong><span>Maliyyə hərəkətlərini izlə.</span></span></a><a href="/calculator#budget-panel" class="glass-card reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg></span><span class="tile-copy"><strong>Büdcənin idarəsi</strong><span>Limit qoy, xərclərə nəzarət et.</span></span></a><a href="/calculator#sinaq" class="glass-card reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-1 1V2m0 3h3"/></svg></span><span class="tile-copy"><strong>Maliyyə planı</strong><span>Gəlir və xərc balansını hesabla.</span></span></a><a href="/calculator" class="glass-card reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M6 18v-4m5 4v-6m5 6v-8M3 12l6-6 4 3 7-6m-4 0h4v4"/></svg></span><span class="tile-copy"><strong>Aylıq hesabatlar</strong><span>Xərclərin bölgüsünə bax.</span></span></a>
+    <figure class="city-inset" data-depth><img src="/assets/baku-evening.webp" width="740" height="510" alt="Bakıda Alov Qüllələri" loading="lazy" decoding="async"></figure>
+  </div>
+</section>
 
-    <section class="home-stories wrap reveal" aria-label="Leylimon-la tanışlıq">
-      <div class="home-image"><img src="/assets/payment.webp" width="1150" height="767" alt="Mağazada telefonla ödəniş edən alıcı" loading="lazy" decoding="async"></div>
-      <div class="home-guides">
-        <a href="/features"><span>İmkanlar</span><i class="arrow" aria-hidden="true"></i></a>
-        <a href="/how-it-works"><span>Necə işləyir</span><i class="arrow" aria-hidden="true"></i></a>
-        <a href="/privacy"><span>Məxfilik</span><i class="arrow" aria-hidden="true"></i></a>
-      </div>
+    <section class="home-guides wrap reveal" aria-label="Daha çox məlumat">
+      <a class="text-action" href="/features">Bütün imkanlara bax <i class="arrow" aria-hidden="true"></i></a>
+      <a class="text-action" href="/privacy">Məxfilik qaydaları <i class="arrow" aria-hidden="true"></i></a>
     </section>
 </main>
 <footer class="site-footer wrap">

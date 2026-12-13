@@ -2,6 +2,7 @@
   'use strict';
   const root = document.documentElement;
   const hero = document.getElementById('basla');
+  const hasDepth = Boolean(hero.querySelector('[data-depth]'));
   const masthead = document.getElementById('masthead');
   const intro = document.getElementById('intro');
   const dialog = document.getElementById('menuDialog');
@@ -27,6 +28,8 @@
     let index = 0;
     hero.querySelectorAll('.headline-line').forEach(line => {
       const parts = line.textContent.trim().split(/\s+/);
+      const count = Array.from(parts.join('')).length;
+      let letterIndex = 0;
       line.replaceChildren();
       line.setAttribute('aria-hidden', 'true');
       parts.forEach((part, wordIndex) => {
@@ -37,6 +40,7 @@
           const glyph = document.createElement('span');
           glyph.className = 'glyph';
           glyph.style.setProperty('--letter', index++);
+          glyph.style.setProperty('--letter-progress', (100 * letterIndex++ / Math.max(1, count - 1)).toFixed(2) + '%');
           glyph.textContent = letter;
           word.append(glyph);
         }
@@ -149,6 +153,14 @@
       const inside = tracked && tracked.y >= 0 && tracked.y < heroBox.bottom - 1;
       const x = inside ? Math.max(0, Math.min(1, tracked.x / heroBox.width)) : .56;
       const y = inside ? Math.max(0, Math.min(1, (tracked.y - heroBox.top) / heroBox.height)) : .6;
+      if (hasDepth) {
+        const dx = inside ? x - .5 : 0;
+        const dy = inside ? y - .5 : 0;
+        hero.style.setProperty('--depth-x', (dx * 23).toFixed(2) + 'px');
+        hero.style.setProperty('--depth-y', (dy * 15).toFixed(2) + 'px');
+        hero.style.setProperty('--tilt-y', (dx * 14).toFixed(2) + 'deg');
+        hero.style.setProperty('--tilt-x', (-dy * 12).toFixed(2) + 'deg');
+      }
       sceneEffect?.draw(x, y, Math.min((now - sceneStarted) / 1000, activeWindow / 1000), Boolean(inside));
       if (sceneEffect && now - sceneStarted < activeWindow) moving = true;
     }
@@ -234,7 +246,7 @@
       vec3 color = texture2D(photo, displaced).rgb;
       float tint = dot(color,vec3(.2126,.7152,.0722));
       color = mix(vec3(tint), color, .77);
-      color += vec3(.14,.052,.025) * lens * .54;
+      color += vec3(.13,.042,.127) * lens * .58;
       gl_FragColor = vec4(color, 1.);
     }`;
 

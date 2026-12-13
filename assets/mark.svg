@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 32" fill="#ed724d"><path class="logo-stem" d="M7 5h13L10 24H2z"/><path class="logo-foot" d="M19 16h14l-5 11H12z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+  <defs>
+    <linearGradient id="upright" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#90b7ff"/><stop offset=".56" stop-color="#8370f8"/><stop offset="1" stop-color="#b386ff"/>
+    </linearGradient>
+    <linearGradient id="foot"><stop stop-color="#8b65fb"/><stop offset=".55" stop-color="#d56ee3"/><stop offset="1" stop-color="#ff947b"/></linearGradient>
+  </defs>
+  <path d="M11 40 39 35" fill="none" stroke="url(#foot)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M10 39 29 13" fill="none" stroke="url(#upright)" stroke-width="14" stroke-linecap="round"/>
+</svg>

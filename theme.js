@@ -3,8 +3,8 @@
   const key = 'leylimon-theme';
   const root = document.documentElement;
   function syncTheme() {
-    try { root.dataset.theme = localStorage.getItem(key) === 'dark' ? 'dark' : 'light'; }
-    catch { root.dataset.theme ||= 'light'; }
+    try { root.dataset.theme = localStorage.getItem(key) === 'light' ? 'light' : 'dark'; }
+    catch { root.dataset.theme ||= 'dark'; }
     const button = document.getElementById('landingTheme');
     if (!button) return;
     const dark = root.dataset.theme === 'dark';

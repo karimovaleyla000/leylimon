@@ -13,8 +13,9 @@ const routes = [
 const brand = '<img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span>';
 const arrow = '<i class="arrow" aria-hidden="true"></i>';
 const phone = '<a href="tel:+994702937301">+994 70 293 73 01</a>';
-const [homeHero, calculator] = await Promise.all([
+const [homeHero, privacyHero, calculator] = await Promise.all([
   readFile(new URL('./templates/home.fragment', import.meta.url), 'utf8'),
+  readFile(new URL('./templates/privacy.fragment', import.meta.url), 'utf8'),
   readFile(new URL('./templates/calculator.fragment', import.meta.url), 'utf8')
 ]);
 
@@ -33,22 +34,49 @@ function hero(style, category, title, picture) {
     </section>`;
 }
 
+const illustrations = {
+  bars: '<path d="M5 20v-5m7 5V8m7 12V4"/><circle cx="5" cy="9" r="1"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
+  target: '<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-1 1V2m0 3h3"/>',
+  trend: '<path d="M3 21h18M6 18v-4m5 4v-6m5 6v-8M3 12l6-6 4 3 7-6m-4 0h4v4"/>',
+  shield: '<path d="M12 2c3 2.3 6.3 3.2 9 3.5-.2 7.9-2.8 13-9 16.5C5.8 18.5 3.2 13.4 3 5.5 5.7 5.2 9 4.3 12 2Z"/><path d="m8 12 2.5 2.5 5-5"/>',
+  lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+  device: '<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 17.5h4"/>',
+  backup: '<path d="M7 17H5a4 4 0 0 1-.1-8A7 7 0 0 1 18 7.5a4.8 4.8 0 0 1 .5 9.5H17m-5-5v9m-3-3 3 3 3-3"/>',
+  policy: '<path d="M6 3h9l4 4v14H6zM14 3v5h5m-10 4h7m-7 4h6"/>',
+};
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${illustrations[name]}</svg>`;
+}
+function tile([image, title, description, path], glass = true) {
+  const tag = path ? 'a' : 'article';
+  return `<${tag}${path ? ` href="${path}"` : ''} class="${glass ? 'glass-card ' : ''}reference-tile"><span class="tile-icon">${icon(image)}</span><span class="tile-copy"><strong>${title}</strong><span>${description}</span></span></${tag}>`;
+}
+const homeTiles = [
+  ['bars', 'Gəlir və xərclər', 'Maliyyə hərəkətlərini izlə.', '/calculator#operation-list'],
+  ['layers', 'Büdcənin idarəsi', 'Limit qoy, xərclərə nəzarət et.', '/calculator#budget-panel'],
+  ['target', 'Maliyyə planı', 'Gəlir və xərc balansını hesabla.', '/calculator#sinaq'],
+  ['trend', 'Aylıq hesabatlar', 'Xərclərin bölgüsünə bax.', '/calculator'],
+];
+const privacyTiles = [
+  ['shield', 'Şəxsi qeydlər', 'Əməliyyatlar brauzer yaddaşında qalır.'],
+  ['device', 'Hesabsız istifadə', 'Panelə birbaşa keçə bilərsiniz.'],
+  ['backup', 'Ehtiyat nüsxə', 'Qeydləri JSON faylı kimi ixrac edin.'],
+  ['policy', 'Aydın qaydalar', 'Məlumatların necə saxlandığını öyrənin.'],
+];
+
 const bodies = {
-  '/': `${homeHero}
-    <section class="home-stories wrap reveal" aria-label="Leylimon-la tanışlıq">
-      <div class="home-image">${photo('payment', 1150, 767, 'Mağazada telefonla ödəniş edən alıcı')}</div>
-      <div class="home-guides">
-        <a href="/features"><span>İmkanlar</span>${arrow}</a>
-        <a href="/how-it-works"><span>Necə işləyir</span>${arrow}</a>
-        <a href="/privacy"><span>Məxfilik</span>${arrow}</a>
-      </div>
+  '/': `${homeHero.replace('{{HOME_TILES}}', homeTiles.map(item => tile(item)).join(''))}
+    <section class="home-guides wrap reveal" aria-label="Daha çox məlumat">
+      ${action('/features', 'Bütün imkanlara bax', 'text-action')}
+      ${action('/privacy', 'Məxfilik qaydaları', 'text-action')}
     </section>`,
-  '/about': `${hero('route-about', 'Haqqımızda', 'Hər manatın<br>hekayəsi var.', photo('street', 820, 1026, '', true))}
+  '/about': `${hero('route-about', 'Haqqımızda', 'Hər manatın<br>hekayəsi var.', photo('about-team', 1050, 1000, '', true))}
     <section class="editorial wrap reveal">
       <h2>Gündəlik maliyyəniz bir yerdə.</h2>
       <div><p>Leylimon şəxsi maliyyəni izləmək üçün sadə vasitədir. Gəlir və xərclərinizi qeyd edin, aylıq icmalınıza baxın və öz büdcə limitinizi seçin.</p>${action('/features', 'İmkanlara bax', 'text-action')}</div>
     </section>`,
-  '/features': `${hero('route-features', 'İmkanlar', 'Pulunuzun izi.', photo('payment', 1150, 767, '', true))}
+  '/features': `${hero('route-features', 'İmkanlar', 'Pulunuzun izi.', photo('finance-laptop', 1000, 900, '', true))}
     <section class="folio wrap" aria-label="Maliyyə alətləri">
       <div class="photo-grid">
         <article class="photo-story story-wide reveal">
@@ -74,11 +102,8 @@ const bodies = {
       </div>
     </section>`,
   '/calculator': calculator,
-  '/privacy': `${hero('route-privacy', 'Məxfilik', 'Məlumat<br>sizdə qalır.', photo('studio', 1200, 801, '', true))}
-    <section class="editorial wrap reveal">
-      <h2>Qeydlər bu brauzerdə saxlanır.</h2>
-      <div><p>Gəlir, xərc, kateqoriya və limitlər cihazınızda, brauzerin yaddaşında qalır. Qeydiyyat tələb olunmur.</p><p>Brauzer məlumatlarını silməzdən və ya cihazı dəyişməzdən əvvəl JSON ehtiyat nüsxəsini yükləyin. Eyni nüsxəni digər brauzerdə bərpa edə bilərsiniz.</p>${action('/calculator#settings', 'Məlumat ayarları', 'text-action')}</div>
-    </section>`,
+  '/privacy': privacyHero.replace('{{LOCK_ICON}}', icon('lock')).replace('{{SHIELD_ICON}}', icon('shield'))
+    .replace('{{PRIVACY_TILES}}', privacyTiles.map(item => tile(item, false)).join('')),
   '/faq': `${hero('route-faq', 'Tez-tez verilən suallar', 'Sualınız var?', photo('cafe', 830, 549, '', true))}
     <section class="editorial wrap reveal">
       <h2>Qısa cavablar.</h2>
@@ -101,7 +126,7 @@ function render({ path, label }) {
   const current = path === '/' ? 'home' : path.slice(1);
   const title = path === '/' ? 'Leylimon — şəxsi maliyyə' : `${label} — Leylimon`;
   const logoLink = `<a class="brand" href="/" aria-label="Leylimon — ana səhifə"${path === '/' ? ' aria-current="page"' : ''}>${brand}</a>`;
-  const quick = routes.filter(route => ['/features', '/how-it-works', '/calculator', '/privacy'].includes(route.path));
+  const quick = routes.filter(route => route.path !== '/how-it-works');
   return `<!DOCTYPE html>
 <html lang="az" data-page="${current}">
 <head>
@@ -113,26 +138,27 @@ function render({ path, label }) {
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/reference.css">
 <script src="/theme.js"></script>
 ${path === '/calculator' ? '<script defer src="/finance.js"></script>\n' : ''}<script defer src="/motion.js"></script>
 ${path === '/' ? '<script src="/legacy-links.js"></script>\n' : ''}</head>
 <body>
-<!-- Photography: Unsplash, photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
+<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
 <div id="intro" class="intro" hidden aria-hidden="true">
-  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-stem" d="M7 5h13L10 24H2z"/><path class="logo-foot" d="M19 16h14l-5 11H12z"/></svg><span>Leylimon</span></div>
+  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-foot" d="M8 26 30 22" fill="none" stroke="#ff947b" stroke-width="8" stroke-linecap="round"/><path class="logo-stem" d="M7 25 21 6" fill="none" stroke="#9f85ff" stroke-width="8" stroke-linecap="round"/></svg><span>Leylimon</span></div>
 </div>
 <div id="cursor" class="cursor" aria-hidden="true"><i></i></div>
 <div id="giris"></div>
 <header id="masthead" class="masthead">
   ${logoLink}
   <nav class="quick-nav" aria-label="Səhifələr">${quick.map(route => navLink(route, path)).join('')}</nav>
-  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
+  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator">Paneli aç ${arrow}</a><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
 </header>
 <dialog id="menuDialog" class="menu-dialog" aria-label="Əsas menyu">
   <div class="menu-head">${logoLink}<button type="button" id="menuClose" class="menu-trigger">Bağla <i aria-hidden="true"></i></button></div>
   <div class="menu-content">
     <nav id="landingNav" aria-label="Əsas səhifələr">${routes.map(route => navLink(route, path, `<span>${route.label}</span>${arrow}`)).join('')}</nav>
-    <figure class="menu-photo">${photo('street', 820, 1026)}</figure>
+    <figure class="menu-photo">${photo('velvet-city', 1750, 1167)}</figure>
   </div>
 </dialog>
 <main class="landing-main${path === '/calculator' ? ' calculator-page' : ''}">

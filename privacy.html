@@ -9,37 +9,47 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/reference.css">
 <script src="/theme.js"></script>
 <script defer src="/motion.js"></script>
 </head>
 <body>
-<!-- Photography: Unsplash, photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
+<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
 <div id="intro" class="intro" hidden aria-hidden="true">
-  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-stem" d="M7 5h13L10 24H2z"/><path class="logo-foot" d="M19 16h14l-5 11H12z"/></svg><span>Leylimon</span></div>
+  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-foot" d="M8 26 30 22" fill="none" stroke="#ff947b" stroke-width="8" stroke-linecap="round"/><path class="logo-stem" d="M7 25 21 6" fill="none" stroke="#9f85ff" stroke-width="8" stroke-linecap="round"/></svg><span>Leylimon</span></div>
 </div>
 <div id="cursor" class="cursor" aria-hidden="true"><i></i></div>
 <div id="giris"></div>
 <header id="masthead" class="masthead">
   <a class="brand" href="/" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a>
-  <nav class="quick-nav" aria-label="Səhifələr"><a href="/features">İmkanlar</a><a href="/how-it-works">Necə işləyir</a><a href="/calculator">Kalkulyator</a><a href="/privacy" aria-current="page">Məxfilik</a></nav>
-  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
+  <nav class="quick-nav" aria-label="Səhifələr"><a href="/">Ana səhifə</a><a href="/about">Haqqımızda</a><a href="/features">İmkanlar</a><a href="/calculator">Kalkulyator</a><a href="/privacy" aria-current="page">Məxfilik</a><a href="/faq">Suallar</a><a href="/contact">Əlaqə</a></nav>
+  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator">Paneli aç <i class="arrow" aria-hidden="true"></i></a><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
 </header>
 <dialog id="menuDialog" class="menu-dialog" aria-label="Əsas menyu">
   <div class="menu-head"><a class="brand" href="/" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a><button type="button" id="menuClose" class="menu-trigger">Bağla <i aria-hidden="true"></i></button></div>
   <div class="menu-content">
     <nav id="landingNav" aria-label="Əsas səhifələr"><a href="/"><span>Ana səhifə</span><i class="arrow" aria-hidden="true"></i></a><a href="/about"><span>Haqqımızda</span><i class="arrow" aria-hidden="true"></i></a><a href="/features"><span>İmkanlar</span><i class="arrow" aria-hidden="true"></i></a><a href="/how-it-works"><span>Necə işləyir</span><i class="arrow" aria-hidden="true"></i></a><a href="/calculator"><span>Kalkulyator</span><i class="arrow" aria-hidden="true"></i></a><a href="/privacy" aria-current="page"><span>Məxfilik</span><i class="arrow" aria-hidden="true"></i></a><a href="/faq"><span>Suallar</span><i class="arrow" aria-hidden="true"></i></a><a href="/contact"><span>Əlaqə</span><i class="arrow" aria-hidden="true"></i></a></nav>
-    <figure class="menu-photo"><img src="/assets/street.webp" width="820" height="1026" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="menu-photo"><img src="/assets/velvet-city.webp" width="1750" height="1167" alt="" loading="lazy" decoding="async"></figure>
   </div>
 </dialog>
 <main class="landing-main">
-<section id="basla" class="route-hero route-privacy" aria-labelledby="hero-title">
-      <div class="route-copy"><p class="micro">Məxfilik</p><h1 id="hero-title">Məlumat<br>sizdə qalır.</h1></div>
-      <figure class="route-picture"><img src="/assets/studio.webp" width="1200" height="801" alt="" fetchpriority="high" decoding="async"></figure>
-    </section>
-    <section class="editorial wrap reveal">
-      <h2>Qeydlər bu brauzerdə saxlanır.</h2>
-      <div><p>Gəlir, xərc, kateqoriya və limitlər cihazınızda, brauzerin yaddaşında qalır. Qeydiyyat tələb olunmur.</p><p>Brauzer məlumatlarını silməzdən və ya cihazı dəyişməzdən əvvəl JSON ehtiyat nüsxəsini yükləyin. Eyni nüsxəni digər brauzerdə bərpa edə bilərsiniz.</p><a class="text-action" href="/calculator#settings">Məlumat ayarları <i class="arrow" aria-hidden="true"></i></a></div>
-    </section>
+<section id="basla" class="hero reference-hero privacy-hero" aria-labelledby="hero-title">
+  <div class="privacy-photo" data-depth><img src="/assets/privacy-phone.webp" width="1450" height="1080" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="brand-atmosphere" aria-hidden="true"></div>
+  <svg class="light-ribbon privacy-ribbon" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="privacy-ribbon"><stop stop-color="#7865df" stop-opacity="0"/><stop offset=".32" stop-color="#a379fd"/><stop offset=".66" stop-color="#ed8ed3"/><stop offset="1" stop-color="#ff947b"/></linearGradient></defs><path d="M31 613C251 597 341 532 505 443C648 364 726 379 896 400C1031 418 1200 465 1322 317C1406 214 1409 193 1504 140" stroke="url(#privacy-ribbon)" stroke-width="2.2"/></svg>
+  <div class="privacy-lock" data-depth aria-hidden="true"><span class="lock-echo"></span><span class="lock-glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span></div>
+  <div class="reference-copy">
+    <p class="reference-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.3 6.3 3.2 9 3.5-.2 7.9-2.8 13-9 16.5C5.8 18.5 3.2 13.4 3 5.5 5.7 5.2 9 4.3 12 2Z"/><path d="m8 12 2.5 2.5 5-5"/></svg>Məxfilik və təhlükəsizlik</p>
+    <h1 id="hero-title" aria-label="Məlumatların təhlükəsizliyi bizim üçün önəmlidir."><span class="headline-line">Məlumatların</span> <span class="headline-line">təhlükəsizliyi</span> <span class="headline-line">bizim üçün</span> <span class="headline-line chromatic">önəmlidir</span></h1>
+    <p class="reference-lead">Leylimon-da maliyyə qeydləriniz istifadə etdiyiniz brauzerdə qalır.</p>
+    <div class="reference-actions"><a href="#privacy-policy" class="action">Məxfilik qaydalarını oxu <i class="arrow" aria-hidden="true"></i></a><a class="play-link" href="/faq"><span aria-hidden="true"></span>Suallara bax</a></div>
+  </div>
+  <div class="reference-tiles privacy-tiles" aria-label="Məxfilik prinsipləri"><article class="reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c3 2.3 6.3 3.2 9 3.5-.2 7.9-2.8 13-9 16.5C5.8 18.5 3.2 13.4 3 5.5 5.7 5.2 9 4.3 12 2Z"/><path d="m8 12 2.5 2.5 5-5"/></svg></span><span class="tile-copy"><strong>Şəxsi qeydlər</strong><span>Əməliyyatlar brauzer yaddaşında qalır.</span></span></article><article class="reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 17.5h4"/></svg></span><span class="tile-copy"><strong>Hesabsız istifadə</strong><span>Panelə birbaşa keçə bilərsiniz.</span></span></article><article class="reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17H5a4 4 0 0 1-.1-8A7 7 0 0 1 18 7.5a4.8 4.8 0 0 1 .5 9.5H17m-5-5v9m-3-3 3 3 3-3"/></svg></span><span class="tile-copy"><strong>Ehtiyat nüsxə</strong><span>Qeydləri JSON faylı kimi ixrac edin.</span></span></article><article class="reference-tile"><span class="tile-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5m-10 4h7m-7 4h6"/></svg></span><span class="tile-copy"><strong>Aydın qaydalar</strong><span>Məlumatların necə saxlandığını öyrənin.</span></span></article></div>
+</section>
+<section class="editorial wrap reveal" id="privacy-policy">
+  <h2>Qeydlər bu brauzerdə saxlanır.</h2>
+  <div><p>Gəlir, xərc, kateqoriya və limitlər cihazınızda, brauzerin yaddaşında qalır. Hesab yaratmaq tələb olunmur.</p><p>Brauzer məlumatlarını silməzdən və ya cihazı dəyişməzdən əvvəl JSON ehtiyat nüsxəsini yükləyin. Eyni nüsxəni digər brauzerdə bərpa edə bilərsiniz.</p><a href="/calculator#settings" class="text-action">Məlumat ayarları <i class="arrow" aria-hidden="true"></i></a></div>
+</section>
 </main>
 <footer class="site-footer wrap">
   <a class="brand" href="/" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a><nav aria-label="Alt menyu"><a href="/about">Haqqımızda</a><a href="/features">İmkanlar</a><a href="/how-it-works">Necə işləyir</a><a href="/calculator">Kalkulyator</a><a href="/privacy" aria-current="page">Məxfilik</a><a href="/faq">Suallar</a><a href="/contact">Əlaqə</a></nav>

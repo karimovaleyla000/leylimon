@@ -1,0 +1,17 @@
+<section id="basla" class="hero reference-hero privacy-hero" aria-labelledby="hero-title">
+  <div class="privacy-photo" data-depth><img src="/assets/privacy-phone.webp" width="1450" height="1080" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="brand-atmosphere" aria-hidden="true"></div>
+  <svg class="light-ribbon privacy-ribbon" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="privacy-ribbon"><stop stop-color="#7865df" stop-opacity="0"/><stop offset=".32" stop-color="#a379fd"/><stop offset=".66" stop-color="#ed8ed3"/><stop offset="1" stop-color="#ff947b"/></linearGradient></defs><path d="M31 613C251 597 341 532 505 443C648 364 726 379 896 400C1031 418 1200 465 1322 317C1406 214 1409 193 1504 140" stroke="url(#privacy-ribbon)" stroke-width="2.2"/></svg>
+  <div class="privacy-lock" data-depth aria-hidden="true"><span class="lock-echo"></span><span class="lock-glass">{{LOCK_ICON}}</span></div>
+  <div class="reference-copy">
+    <p class="reference-badge">{{SHIELD_ICON}}Məxfilik və təhlükəsizlik</p>
+    <h1 id="hero-title" aria-label="Məlumatların təhlükəsizliyi bizim üçün önəmlidir."><span class="headline-line">Məlumatların</span> <span class="headline-line">təhlükəsizliyi</span> <span class="headline-line">bizim üçün</span> <span class="headline-line chromatic">önəmlidir</span></h1>
+    <p class="reference-lead">Leylimon-da maliyyə qeydləriniz istifadə etdiyiniz brauzerdə qalır.</p>
+    <div class="reference-actions"><a href="#privacy-policy" class="action">Məxfilik qaydalarını oxu <i class="arrow" aria-hidden="true"></i></a><a class="play-link" href="/faq"><span aria-hidden="true"></span>Suallara bax</a></div>
+  </div>
+  <div class="reference-tiles privacy-tiles" aria-label="Məxfilik prinsipləri">{{PRIVACY_TILES}}</div>
+</section>
+<section class="editorial wrap reveal" id="privacy-policy">
+  <h2>Qeydlər bu brauzerdə saxlanır.</h2>
+  <div><p>Gəlir, xərc, kateqoriya və limitlər cihazınızda, brauzerin yaddaşında qalır. Hesab yaratmaq tələb olunmur.</p><p>Brauzer məlumatlarını silməzdən və ya cihazı dəyişməzdən əvvəl JSON ehtiyat nüsxəsini yükləyin. Eyni nüsxəni digər brauzerdə bərpa edə bilərsiniz.</p><a href="/calculator#settings" class="text-action">Məlumat ayarları <i class="arrow" aria-hidden="true"></i></a></div>
+</section>
