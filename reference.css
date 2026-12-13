@@ -146,8 +146,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid va
 .privacy-tiles .reference-tile:last-child {border-right:0}
 .privacy-tiles .tile-icon {width:clamp(34px,4.15vw,65px);height:clamp(34px,4.15vw,65px)}
 .privacy-tiles .reference-tile:nth-child(4) .tile-icon {color:#ffaaa7}
-.home-guides.wrap {padding-block:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.home-guides.wrap a {display:inline-flex;gap:12px;padding:0;border:0;font:800 .91rem/1.3 var(--display);text-transform:none}
 
 /* Give the remaining pages the same photography, depth and gradient vocabulary. */
 .route-hero {background:#151824}
@@ -291,4 +289,89 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid va
 @media(min-width:1001px) {
   .brand-portrait {height:109%;bottom:-2%}
   .brand-portrait img {filter:saturate(.98) brightness(1.12)}
+}
+
+/* The opening scene stands alone. Below it, a compact photo index links to the tools. */
+.home-gallery {padding-block:clamp(26px,4vw,60px);display:grid;grid-template-columns:minmax(155px,.8fr) minmax(0,4fr);gap:clamp(18px,4vw,60px);align-items:center}
+.gallery-copy .micro,.goal-teaser .micro {color:var(--accent);margin-bottom:8px}
+.gallery-copy h2,.goal-teaser h2 {font-size:clamp(1.7rem,3.15vw,4.15rem);line-height:1.04}
+.gallery-copy .text-action,.goal-teaser .text-action {color:var(--accent);margin-top:12px}
+.gallery-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1vw,16px)}
+.gallery-link {position:relative;display:grid;align-items:end;isolation:isolate;overflow:hidden;min-height:clamp(158px,18vw,270px);border-radius:clamp(12px,1.4vw,22px);color:white;text-decoration:none;background:#2a2445;box-shadow:0 0 0 1px #a879db69 inset}
+.gallery-link::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#141225f5,transparent 73%)}
+.gallery-link img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:scale .65s var(--ease),filter .35s}
+.gallery-link:hover img,.gallery-link:focus-visible img {scale:1.08;filter:saturate(1.3)}
+.gallery-link>span {display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;font-weight:800;line-height:1.15}
+.gallery-link .arrow {scale:.8}
+.home-goal {position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(285px,29vw,435px);padding:clamp(20px,4vw,64px);margin-bottom:clamp(24px,4.4vw,65px);overflow:hidden;border-radius:clamp(16px,2vw,28px);background:#1d2038}
+.home-goal figure {position:absolute;inset:0;z-index:-2}
+.home-goal figure img {width:100%;height:100%;object-fit:cover}
+.home-goal::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#19142f9c,transparent 95%)}
+.goal-teaser {width:min(100%,350px);padding:clamp(15px,2.5vw,33px);border:1px solid #ceafe484;border-radius:20px;background:#30264dbf;color:#fff;backdrop-filter:blur(12px)}
+.goal-teaser .micro,.goal-teaser .text-action {color:#eadbff}
+.goal-progress {display:grid;gap:4px;margin-top:12px}
+.goal-progress progress {width:100%;height:8px;appearance:none;border:0;background:#d5bcff40;border-radius:8px;overflow:hidden;accent-color:#b982f9}
+.goal-progress progress::-webkit-progress-bar {background:#d5bcff40}
+.goal-progress progress::-webkit-progress-value {background:var(--gradient-text)}
+.goal-progress progress::-moz-progress-bar {background:var(--gradient-text)}
+.goal-progress span {font-size:.74rem;color:#ece3ff}
+.goal-calculator {padding-bottom:clamp(45px,7vw,105px);border-top:1px solid var(--edge)}
+.goal-calculator output {display:block;font-size:clamp(1.13rem,2.3vw,2rem);line-height:1.2}
+.mini-symbol svg {width:69%;height:69%}
+.masthead .menu-trigger {display:inline-flex}
+.menu-trigger {min-width:44px}
+.menu-content nav a {border-bottom:0;border-radius:.15em;padding-inline:.15em}
+.menu-content nav a:hover,.menu-content nav a:focus-visible {background:#c9a6ff18}
+.menu-content nav a[aria-current=page] {color:#f1d9ff;text-decoration:none;background:#bc86ff25}
+.menu-close i {transform:rotate(45deg)}
+.route-copy .headline-line {white-space:normal;overflow:hidden;padding-bottom:.07em}
+.route-picture img {transform:translate3d(calc(var(--depth-x,0px) * .5),calc(var(--hero-scroll,0px) + var(--depth-y,0px) * .6),0) scale(1.075)}
+@media(min-width:1201px) {
+  .masthead .menu-trigger {padding-inline:12px}
+  .masthead .menu-trigger span {display:none}
+  .quick-nav {gap:clamp(2px,.48vw,9px)}
+  .quick-nav a {padding-inline:clamp(4px,.68vw,13px)}
+}
+@media(max-width:710px) {
+  .home-gallery {grid-template-columns:1fr;gap:14px}
+  .gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-goal figure img {object-position:61% 50%}
+  .menu-content nav a {min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .masthead .brand-mark {view-transition-name:leylimon-mark}
+  ::view-transition-group(leylimon-mark) {z-index:3;animation-duration:.5s}
+  ::view-transition-old(leylimon-mark) {animation:mark-out .33s var(--ease) both;mix-blend-mode:normal}
+  ::view-transition-new(leylimon-mark) {animation:mark-in .5s var(--ease) both;mix-blend-mode:normal}
+  .route-enter .route-copy h1 {animation:none}
+  .route-enter .glyph {animation:glyph-enter .64s calc(.1s + var(--letter,0) * 17ms) var(--ease) backwards}
+  .route-enter .privacy-photo {animation:photo-mask .85s var(--ease) both}
+  .route-enter .privacy-lock {animation:word-rise .7s .15s var(--ease) backwards}
+  .home-gallery.is-pending .gallery-link img {clip-path:inset(12% 0 16% 0)}
+  .home-gallery.is-revealed .gallery-link img {animation:photo-mask .8s var(--ease) both}
+  .home-gallery.is-revealed .gallery-link:nth-child(2) img {animation-delay:50ms}
+  .home-gallery.is-revealed .gallery-link:nth-child(3) img {animation-delay:100ms}
+  .home-gallery.is-revealed .gallery-link:nth-child(4) img {animation-delay:150ms}
+}
+@keyframes mark-out {to {opacity:0;transform:rotate(-12deg) scale(.75)}}
+@keyframes mark-in {from {opacity:0;transform:rotate(15deg) scale(1.3)}to {opacity:1;transform:none}}
+
+/* Cream replaces the dark backdrop in light mode, while glass overlays keep their contrast. */
+:root[data-theme=light] .reference-hero {background:#f5f2eb;color:#211a38}
+:root[data-theme=light] .reference-hero .reference-lead {color:#2d2446}
+:root[data-theme=light] .reference-hero .reference-badge {background:#fdf7f4d9;color:#30264d;border-color:#9677bc}
+:root[data-theme=light] .reference-hero .brand-atmosphere {opacity:1;background:linear-gradient(90deg,#f5f2eb 0%,#f5f2ebec 24%,#f5f2eb7d 43%,#18152b22 70%),linear-gradient(180deg,#f5f2ebeb 1%,transparent 27%)}
+:root[data-theme=light] .reference-hero::after {background:linear-gradient(0deg,#f5f2eb 1%,#f5f2eb8f 18%,transparent 42%)}
+:root[data-theme=light] .reference-hero .headline-line.chromatic {background-image:linear-gradient(100deg,#6146c0,#913fa2,#b94565)}
+:root[data-theme=light] .reference-hero .chromatic:has(.glyph) {background:none}
+:root[data-theme=light] .reference-hero .chromatic .glyph {color:color-mix(in srgb,#b94565 var(--letter-progress,40%),#6146c0)}
+:root[data-theme=light] .reference-hero .glass-card {background:linear-gradient(137deg,#403552e8,#362d54d9)}
+:root[data-theme=light] .reference-hero .glass-card:hover {background:#483265}
+:root[data-theme=light] .privacy-tiles :is(strong,.tile-copy>span) {color:#211a38}
+:root[data-theme=light]:is([data-page=home],[data-page=privacy]) .masthead:not(.is-scrolled) {color:#251d39;background:linear-gradient(180deg,#f5f2ebdb,transparent)}
+:root[data-theme=light]:is([data-page=home],[data-page=privacy]) .masthead:not(.is-scrolled) .quick-nav a:is(:hover,[aria-current=page]) {color:#3b2776;background:#f9f2f6aa}
+:root[data-theme=light]:is([data-page=home],[data-page=privacy]) .masthead:not(.is-scrolled) :is(.mode,.menu-trigger):not(:hover) {background:#eee7f6;color:#251d39}
+:root[data-theme=light] .play-link {color:#2b2143}
+@media(max-width:710px) {
+  :root[data-theme=light] .reference-hero .brand-atmosphere {background:linear-gradient(90deg,#f5f2ebf2 1%,#f5f2eba8 67%,#f5f2eb61),linear-gradient(0deg,#f5f2eb 20%,transparent 68%)}
 }

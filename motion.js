@@ -7,6 +7,12 @@
   const intro = document.getElementById('intro');
   const dialog = document.getElementById('menuDialog');
   const trigger = document.getElementById('menuTrigger');
+  const menuPhoto = document.getElementById('menuPhoto');
+  const menuScenes = {
+    '/': 'velvet-city', '/about': 'about-team', '/features': 'finance-laptop',
+    '/how-it-works': 'bike', '/calculator': 'finance-desk', '/privacy': 'privacy-phone',
+    '/faq': 'cafe', '/contact': 'studio'
+  };
   const cursor = document.getElementById('cursor');
   const photo = document.getElementById('hero-photo');
   const canvas = document.getElementById('hero-fx');
@@ -58,6 +64,12 @@
 
   const fromThisSite = document.referrer && new URL(document.referrer).origin === location.origin;
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  function prepareRouteTitle() {
+    if (!motion.matches || navigationType === 'back_forward' || root.dataset.page === 'home') return;
+    buildHeadline();
+    root.classList.add('route-enter');
+  }
+  prepareRouteTitle();
   if (root.dataset.page === 'home' && !fromThisSite && navigationType !== 'back_forward' && motion.matches && scrollY < 100) {
     buildHeadline();
     root.classList.add('cinema-intro');
@@ -84,6 +96,28 @@
     trigger.setAttribute('aria-expanded', 'true');
     document.getElementById('menuClose').focus();
   });
+  function previewMenuLink(event) {
+    const link = event.target.closest('#landingNav a');
+    if (!link || !matchMedia('(min-width: 711px)').matches) return;
+    const url = '/assets/' + menuScenes[link.pathname] + '.webp';
+    menuPhoto.dataset.preview = url;
+    if (menuPhoto.getAttribute('src') === url) return;
+    const preview = new Image();
+    preview.src = url;
+    preview.decode().then(() => {
+      if (!dialog.open || menuPhoto.dataset.preview !== url) return;
+      menuPhoto.src = url;
+      if (motion.matches) {
+        menuPhoto.getAnimations().forEach(animation => animation.cancel());
+        menuPhoto.animate([
+          {clipPath: 'inset(8% 9% 12% 9%)', opacity: .45, scale: 1.1},
+          {clipPath: 'inset(0)', opacity: 1, scale: 1}
+        ], {duration: 420, easing: 'cubic-bezier(.18,.71,.21,1)'});
+      }
+    }).catch(() => {});
+  }
+  dialog.addEventListener('pointerover', previewMenuLink);
+  dialog.addEventListener('focusin', previewMenuLink);
   document.getElementById('menuClose').addEventListener('click', () => closeMenu(true));
   dialog.addEventListener('cancel', event => {
     event.preventDefault();
@@ -206,6 +240,7 @@
   motion.addEventListener('change', () => {
     if (!motion.matches) {
       stopIntro();
+      root.classList.remove('route-enter');
       resetPointer();
       revealObserver?.disconnect();
       revealObserver = null;

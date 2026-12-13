@@ -4,7 +4,7 @@
     <canvas id="hero-fx" aria-hidden="true"></canvas>
   </div>
   <div class="brand-atmosphere" aria-hidden="true"></div>
-  <div class="brand-portrait" data-depth aria-hidden="true"><img src="/assets/phone-portrait.webp" width="1050" height="1320" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="brand-portrait" data-depth aria-hidden="true"><img src="/assets/phone-portrait.webp" width="1050" height="1320" alt="" fetchpriority="high" decoding="sync"></div>
   <svg class="light-ribbon home-ribbon" viewBox="0 0 1440 740" fill="none" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="home-ribbon"><stop stop-color="#9270ff" stop-opacity="0"/><stop offset=".3" stop-color="#a875fc"/><stop offset=".56" stop-color="#fc78be"/><stop offset=".82" stop-color="#ff9b87"/><stop offset="1" stop-color="#49cbbd" stop-opacity=".35"/></linearGradient></defs><path d="M-90 555C122 406 237 596 483 449C704 314 850 390 1022 359C1190 329 1391 215 1413 294C1440 385 1353 408 1321 476C1294 533 1404 555 1510 502" stroke="url(#home-ribbon)" stroke-width="2.1"/></svg>
   <div class="reference-copy">
     <p class="reference-badge"><span aria-hidden="true"></span>Şəxsi maliyyə platforması</p>
@@ -20,9 +20,9 @@
     <a href="/calculator#operation-list" class="glass-card snapshot expense-snapshot" data-depth>
       <div class="snapshot-head"><div><h2>Son xərclər</h2><small>Nümunə</small></div><i class="arrow" aria-hidden="true"></i></div>
       <div class="expense-lines">
-        <div><span class="mini-symbol" aria-hidden="true">♧</span><span>Ərzaq</span><b>24,50 ₼</b></div>
-        <div><span class="mini-symbol" aria-hidden="true">↔</span><span>Nəqliyyat</span><b>7,00 ₼</b></div>
-        <div><span class="mini-symbol" aria-hidden="true">◇</span><span>Alış-veriş</span><b>36,90 ₼</b></div>
+        <div><span class="mini-symbol" aria-hidden="true">{{FOOD_ICON}}</span><span>Ərzaq</span><b>24,50 ₼</b></div>
+        <div><span class="mini-symbol" aria-hidden="true">{{BUS_ICON}}</span><span>Nəqliyyat</span><b>7,00 ₼</b></div>
+        <div><span class="mini-symbol" aria-hidden="true">{{BAG_ICON}}</span><span>Alış-veriş</span><b>36,90 ₼</b></div>
       </div>
     </a>
   </div>

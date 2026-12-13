@@ -7,14 +7,14 @@
 <title>Əlaqə — Leylimon</title>
 <link rel="canonical" href="https://leylimon.onrender.com/contact">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/reference.css">
-<script src="/theme.js"></script>
-<script defer src="/motion.js"></script>
+<link rel="preload" href="/assets/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=9dce94cca86d">
+<link rel="stylesheet" href="/reference.css?v=97133137d05b">
+<script src="/theme.js?v=a701f5e8fa84"></script>
+<script defer src="/motion.js?v=48eb87ab7f00"></script>
 </head>
 <body>
-<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
+<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e, 1497366754035-f200968a6e72 and 1551632811-561732d1e306. -->
 <div id="intro" class="intro" hidden aria-hidden="true">
   <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-foot" d="M8 26 30 22" fill="none" stroke="#ff947b" stroke-width="8" stroke-linecap="round"/><path class="logo-stem" d="M7 25 21 6" fill="none" stroke="#9f85ff" stroke-width="8" stroke-linecap="round"/></svg><span>Leylimon</span></div>
 </div>
@@ -23,19 +23,19 @@
 <header id="masthead" class="masthead">
   <a class="brand" href="/" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a>
   <nav class="quick-nav" aria-label="Səhifələr"><a href="/">Ana səhifə</a><a href="/about">Haqqımızda</a><a href="/features">İmkanlar</a><a href="/calculator">Kalkulyator</a><a href="/privacy">Məxfilik</a><a href="/faq">Suallar</a><a href="/contact" aria-current="page">Əlaqə</a></nav>
-  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator">Paneli aç <i class="arrow" aria-hidden="true"></i></a><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
+  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator" data-magnetic>Paneli aç <i class="arrow" aria-hidden="true"></i></a><button id="menuTrigger" class="menu-trigger" type="button" aria-label="Menyu" title="Menyu" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false"><span>Menyu</span><i aria-hidden="true"></i></button></div>
 </header>
 <dialog id="menuDialog" class="menu-dialog" aria-label="Əsas menyu">
   <div class="menu-head"><a class="brand" href="/" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="/assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a><button type="button" id="menuClose" class="menu-trigger">Bağla <i aria-hidden="true"></i></button></div>
   <div class="menu-content">
     <nav id="landingNav" aria-label="Əsas səhifələr"><a href="/"><span>Ana səhifə</span><i class="arrow" aria-hidden="true"></i></a><a href="/about"><span>Haqqımızda</span><i class="arrow" aria-hidden="true"></i></a><a href="/features"><span>İmkanlar</span><i class="arrow" aria-hidden="true"></i></a><a href="/how-it-works"><span>Necə işləyir</span><i class="arrow" aria-hidden="true"></i></a><a href="/calculator"><span>Kalkulyator</span><i class="arrow" aria-hidden="true"></i></a><a href="/privacy"><span>Məxfilik</span><i class="arrow" aria-hidden="true"></i></a><a href="/faq"><span>Suallar</span><i class="arrow" aria-hidden="true"></i></a><a href="/contact" aria-current="page"><span>Əlaqə</span><i class="arrow" aria-hidden="true"></i></a></nav>
-    <figure class="menu-photo"><img src="/assets/velvet-city.webp" width="1750" height="1167" alt="" loading="lazy" decoding="async"></figure>
+    <figure class="menu-photo"><img id="menuPhoto" src="/assets/velvet-city.webp" width="1750" height="1167" loading="lazy" decoding="async" alt=""></figure>
   </div>
 </dialog>
 <main class="landing-main">
 <section id="basla" class="route-hero route-contact" aria-labelledby="hero-title">
-      <div class="route-copy"><p class="micro">Əlaqə</p><h1 id="hero-title">Danışaq.</h1></div>
-      <figure class="route-picture"><img src="/assets/planning.webp" width="1050" height="701" alt="" fetchpriority="high" decoding="async"></figure>
+      <div class="route-copy"><p class="micro">Əlaqə</p><h1 id="hero-title" aria-label="Danışaq."><span class="headline-line">Danışaq.</span></h1></div>
+      <figure class="route-picture" data-depth><img src="/assets/studio.webp" width="900" height="600" alt="" fetchpriority="high" decoding="async"></figure>
     </section>
     <section class="editorial contact-block wrap reveal"><h2>Bizimlə əlaqə.</h2><div><p>Leylimon haqqında sualınız və ya təklifiniz üçün bizə zəng edə bilərsiniz.</p><a class="action" href="tel:+994702937301">+994 70 293 73 01 <i class="arrow" aria-hidden="true"></i></a></div></section>
 </main>

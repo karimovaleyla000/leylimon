@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const routes = [
@@ -19,6 +20,13 @@ const [homeHero, privacyHero, calculator] = await Promise.all([
   readFile(new URL('./templates/calculator.fragment', import.meta.url), 'utf8')
 ]);
 
+const versionedFiles = ['site.css', 'reference.css', 'theme.js', 'finance.js', 'motion.js', 'legacy-links.js'];
+const assetPath = Object.fromEntries(await Promise.all(versionedFiles.map(async file => {
+  const content = await readFile(new URL(file, import.meta.url));
+  const revision = createHash('sha256').update(content).digest('hex').slice(0, 12);
+  return [file, `/${file}?v=${revision}`];
+})));
+
 function photo(file, width, height, alt = '', eager = false) {
   return `<img src="/assets/${file}.webp" width="${width}" height="${height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
@@ -29,8 +37,8 @@ function action(path, label, style = 'action') {
 
 function hero(style, category, title, picture) {
   return `<section id="basla" class="route-hero ${style}" aria-labelledby="hero-title">
-      <div class="route-copy"><p class="micro">${category}</p><h1 id="hero-title">${title}</h1></div>
-      <figure class="route-picture">${picture}</figure>
+      <div class="route-copy"><p class="micro">${category}</p><h1 id="hero-title" aria-label="${title.replaceAll('<br>', ' ')}">${title.split('<br>').map(line => `<span class="headline-line">${line}</span>`).join(' ')}</h1></div>
+      <figure class="route-picture" data-depth>${picture}</figure>
     </section>`;
 }
 
@@ -40,6 +48,9 @@ const illustrations = {
   target: '<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-9m-1 1V2m0 3h3"/>',
   trend: '<path d="M3 21h18M6 18v-4m5 4v-6m5 6v-8M3 12l6-6 4 3 7-6m-4 0h4v4"/>',
   shield: '<path d="M12 2c3 2.3 6.3 3.2 9 3.5-.2 7.9-2.8 13-9 16.5C5.8 18.5 3.2 13.4 3 5.5 5.7 5.2 9 4.3 12 2Z"/><path d="m8 12 2.5 2.5 5-5"/>',
+  food: '<path d="M5 3v7a2.5 2.5 0 0 0 5 0V3M7.5 3v18M18 3c-3 2-4 6-4 10h4m0-10v18"/>',
+  bus: '<rect x="4" y="4" width="16" height="15" rx="3"/><path d="M4 12h16M7 19v2m10-2v2M8 15h.1m8 0h.1"/>',
+  bag: '<path d="M5 8h14l1.5 12h-17L5 8Zm4 1V6a3 3 0 1 1 6 0v3"/>',
   lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
   device: '<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 17.5h4"/>',
   backup: '<path d="M7 17H5a4 4 0 0 1-.1-8A7 7 0 0 1 18 7.5a4.8 4.8 0 0 1 .5 9.5H17m-5-5v9m-3-3 3 3 3-3"/>',
@@ -55,8 +66,8 @@ function tile([image, title, description, path], glass = true) {
 const homeTiles = [
   ['bars', 'Gəlir və xərclər', 'Maliyyə hərəkətlərini izlə.', '/calculator#operation-list'],
   ['layers', 'Büdcənin idarəsi', 'Limit qoy, xərclərə nəzarət et.', '/calculator#budget-panel'],
-  ['target', 'Maliyyə planı', 'Gəlir və xərc balansını hesabla.', '/calculator#sinaq'],
-  ['trend', 'Aylıq hesabatlar', 'Xərclərin bölgüsünə bax.', '/calculator'],
+  ['target', 'Maliyyə hədəfləri', 'Aylıq yığım planını hesabla.', '/calculator#yigim'],
+  ['trend', 'Aylıq hesabatlar', 'Xərclərin bölgüsünə bax.', '/calculator#ayliq-hesabat'],
 ];
 const privacyTiles = [
   ['shield', 'Şəxsi qeydlər', 'Əməliyyatlar brauzer yaddaşında qalır.'],
@@ -65,11 +76,26 @@ const privacyTiles = [
   ['policy', 'Aydın qaydalar', 'Məlumatların necə saxlandığını öyrənin.'],
 ];
 
+const featureGallery = [
+  ['payment', 930, 620, 'Gəlir və xərclər', '/calculator#operation-list'],
+  ['finance-laptop', 1000, 900, 'Büdcə planı', '/calculator#budget-panel'],
+  ['hiking-goal', 1400, 620, 'Maliyyə hədəfləri', '/calculator#yigim'],
+  ['privacy-phone', 1450, 1080, 'Məlumat məxfiliyi', '/privacy'],
+].map(([image, width, height, label, path]) => `<a href="${path}" class="gallery-link">${photo(image, width, height)}<span>${label} ${arrow}</span></a>`).join('');
+
 const bodies = {
-  '/': `${homeHero.replace('{{HOME_TILES}}', homeTiles.map(item => tile(item)).join(''))}
-    <section class="home-guides wrap reveal" aria-label="Daha çox məlumat">
-      ${action('/features', 'Bütün imkanlara bax', 'text-action')}
-      ${action('/privacy', 'Məxfilik qaydaları', 'text-action')}
+  '/': `${homeHero.replace('{{HOME_TILES}}', homeTiles.map(item => tile(item)).join(''))
+    .replace('{{FOOD_ICON}}', icon('food')).replace('{{BUS_ICON}}', icon('bus')).replace('{{BAG_ICON}}', icon('bag'))}
+    <section class="home-gallery wrap reveal" aria-labelledby="home-gallery-title">
+      <div class="gallery-copy"><p class="micro">İmkanlar</p><h2 id="home-gallery-title">Maliyyəniz bir yerdə.</h2>${action('/features', 'Bütün imkanlar', 'text-action')}</div>
+      <div class="gallery-grid">${featureGallery}</div>
+    </section>
+    <section class="home-goal wrap reveal" aria-labelledby="home-goal-title">
+      <figure>${photo('hiking-goal', 1400, 620, 'Dağ cığırında yürüşə çıxan insanlar')}</figure>
+      <div class="goal-teaser"><p class="micro">Maliyyə hədəfi</p><h2 id="home-goal-title">Səyahət üçün yığın.</h2>
+        <div class="goal-progress"><progress max="100" value="64" aria-label="Səyahət fondu nümunəsi">64%</progress><span>Nümunə · 64%</span></div>
+        ${action('/calculator#yigim', 'Yığımını hesabla', 'text-action')}
+      </div>
     </section>`,
   '/about': `${hero('route-about', 'Haqqımızda', 'Hər manatın<br>hekayəsi var.', photo('about-team', 1050, 1000, '', true))}
     <section class="editorial wrap reveal">
@@ -114,7 +140,7 @@ const bodies = {
         <details><summary>Görünüş rejimi necə seçilir?</summary><p>Başlıqdakı rejim düyməsi ilə açıq və tünd görünüş arasında keçin.</p></details>
       </div>
     </section>`,
-  '/contact': `${hero('route-contact', 'Əlaqə', 'Danışaq.', photo('planning', 1050, 701, '', true))}
+  '/contact': `${hero('route-contact', 'Əlaqə', 'Danışaq.', photo('studio', 900, 600, '', true))}
     <section class="editorial contact-block wrap reveal"><h2>Bizimlə əlaqə.</h2><div><p>Leylimon haqqında sualınız və ya təklifiniz üçün bizə zəng edə bilərsiniz.</p><a class="action" href="tel:+994702937301">+994 70 293 73 01 ${arrow}</a></div></section>`,
 };
 
@@ -136,14 +162,14 @@ function render({ path, label }) {
 <title>${title}</title>
 <link rel="canonical" href="https://leylimon.onrender.com${path}">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/reference.css">
-<script src="/theme.js"></script>
-${path === '/calculator' ? '<script defer src="/finance.js"></script>\n' : ''}<script defer src="/motion.js"></script>
-${path === '/' ? '<script src="/legacy-links.js"></script>\n' : ''}</head>
+<link rel="preload" href="/assets/body.woff2" as="font" type="font/woff2" crossorigin>
+${path === '/' ? '<link rel="preload" href="/assets/phone-portrait.webp" as="image" fetchpriority="high">\n' : ''}<link rel="stylesheet" href="${assetPath['site.css']}">
+<link rel="stylesheet" href="${assetPath['reference.css']}">
+<script src="${assetPath['theme.js']}"></script>
+${path === '/calculator' ? `<script defer src="${assetPath['finance.js']}"></script>\n` : ''}<script defer src="${assetPath['motion.js']}"></script>
+${path === '/' ? `<script src="${assetPath['legacy-links.js']}"></script>\n` : ''}</head>
 <body>
-<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
+<!-- Photography from Pexels (IDs 5609453, 35291203, 11989314, 35418664, 16823695, 7437087, 7485213) and Unsplash. The privacy photo uses an original screen illustration. Unsplash photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e, 1497366754035-f200968a6e72 and 1551632811-561732d1e306. -->
 <div id="intro" class="intro" hidden aria-hidden="true">
   <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-foot" d="M8 26 30 22" fill="none" stroke="#ff947b" stroke-width="8" stroke-linecap="round"/><path class="logo-stem" d="M7 25 21 6" fill="none" stroke="#9f85ff" stroke-width="8" stroke-linecap="round"/></svg><span>Leylimon</span></div>
 </div>
@@ -152,13 +178,13 @@ ${path === '/' ? '<script src="/legacy-links.js"></script>\n' : ''}</head>
 <header id="masthead" class="masthead">
   ${logoLink}
   <nav class="quick-nav" aria-label="Səhifələr">${quick.map(route => navLink(route, path)).join('')}</nav>
-  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator">Paneli aç ${arrow}</a><button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button></div>
+  <div class="mast-actions"><button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button><a class="mast-entry action" href="/calculator" data-magnetic>Paneli aç ${arrow}</a><button id="menuTrigger" class="menu-trigger" type="button" aria-label="Menyu" title="Menyu" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false"><span>Menyu</span><i aria-hidden="true"></i></button></div>
 </header>
 <dialog id="menuDialog" class="menu-dialog" aria-label="Əsas menyu">
   <div class="menu-head">${logoLink}<button type="button" id="menuClose" class="menu-trigger">Bağla <i aria-hidden="true"></i></button></div>
   <div class="menu-content">
     <nav id="landingNav" aria-label="Əsas səhifələr">${routes.map(route => navLink(route, path, `<span>${route.label}</span>${arrow}`)).join('')}</nav>
-    <figure class="menu-photo">${photo('velvet-city', 1750, 1167)}</figure>
+    <figure class="menu-photo"><img id="menuPhoto" src="/assets/velvet-city.webp" width="1750" height="1167" loading="lazy" decoding="async" alt=""></figure>
   </div>
 </dialog>
 <main class="landing-main${path === '/calculator' ? ' calculator-page' : ''}">

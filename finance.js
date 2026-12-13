@@ -62,3 +62,29 @@ function updatePanel() {
 }
 updatePanel();
 window.addEventListener('hashchange', updatePanel);
+
+const goalInputs = ['goalTotal', 'goalSaved', 'goalMonthly'].map($);
+function updateGoal() {
+  const [totalText, savedText, monthlyText] = goalInputs.map(input => input.value.trim());
+  const target = totalText && parseMoney(totalText);
+  const saved = savedText ? parseMoney(savedText, true) : 0;
+  const monthly = monthlyText ? parseMoney(monthlyText, true) : 0;
+  let result;
+  if (target === null || saved === null || monthly === null) {
+    result = 'Məbləğləri düzgün daxil edin (məsələn, 120,50).';
+  } else if (!target) {
+    result = 'Hədəf məbləğini daxil edin.';
+  } else if (saved >= target) {
+    result = 'Hədəfə çatmısınız.';
+  } else if (!monthly) {
+    result = 'Müddəti görmək üçün aylıq yığımı daxil edin.';
+  } else {
+    const remaining = target - saved;
+    const remainder = remaining % monthly;
+    const months = (remaining - remainder) / monthly + Number(remainder > 0);
+    result = months.toLocaleString('az-AZ') + ' ay · Qalan məbləğ ' + money(remaining);
+  }
+  $('goalResult').textContent = result;
+}
+goalInputs.forEach(input => input.addEventListener('input', updateGoal));
+window.addEventListener('pageshow', updateGoal);

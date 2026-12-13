@@ -7,7 +7,7 @@
     <p class="reference-badge">{{SHIELD_ICON}}Məxfilik və təhlükəsizlik</p>
     <h1 id="hero-title" aria-label="Məlumatların təhlükəsizliyi bizim üçün önəmlidir."><span class="headline-line">Məlumatların</span> <span class="headline-line">təhlükəsizliyi</span> <span class="headline-line">bizim üçün</span> <span class="headline-line chromatic">önəmlidir</span></h1>
     <p class="reference-lead">Leylimon-da maliyyə qeydləriniz istifadə etdiyiniz brauzerdə qalır.</p>
-    <div class="reference-actions"><a href="#privacy-policy" class="action">Məxfilik qaydalarını oxu <i class="arrow" aria-hidden="true"></i></a><a class="play-link" href="/faq"><span aria-hidden="true"></span>Suallara bax</a></div>
+    <div class="reference-actions"><a href="#privacy-policy" class="action" data-magnetic>Məxfilik qaydalarını oxu <i class="arrow" aria-hidden="true"></i></a><a class="play-link" href="/faq"><span aria-hidden="true"></span>Suallara bax</a></div>
   </div>
   <div class="reference-tiles privacy-tiles" aria-label="Məxfilik prinsipləri">{{PRIVACY_TILES}}</div>
 </section>
