@@ -18,7 +18,7 @@ const origin = process.env.VERIFY_URL || 'http://127.0.0.1:' + server.address().
 if (process.env.VERIFY_URL) {
   const expected = await readFile('index.html')
   let matched = false
-  for (let attempt = 0; attempt < 24; attempt++) {
+  for (let attempt = 0; attempt < 48; attempt++) {
     try {
       const response = await fetch(new URL('?release-check=' + attempt, origin), { cache: 'no-store', signal: AbortSignal.timeout(8000) })
       if (response.ok && expected.equals(Buffer.from(await response.arrayBuffer()))) {
@@ -26,7 +26,7 @@ if (process.env.VERIFY_URL) {
         matched = true
         break
       }
-    } catch (error) { if (attempt === 23) console.log(String(error)) }
+    } catch (error) { if (attempt === 47) console.log(String(error)) }
     await wait(5000)
   }
   assert.ok(matched, 'Render did not serve the expected release')
@@ -197,6 +197,8 @@ try {
   assert.match(await legacy.locator('#transactions').innerText(), /Köhnə qeyd/)
   await legacy.locator('#month').fill('2026-01')
   await legacy.locator('#month').dispatchEvent('change')
+  assert.match(await legacy.locator('#monthLabel').innerText(), /yanvar.*2026|2026.*yanvar/i)
+  assert.match(await legacy.locator('#month').getAttribute('aria-label'), /yanvar/i)
   assert.match(await legacy.locator('#budgets').innerText(), /68%/)
   assert.equal(amount(await legacy.locator('#cards .card:first-child strong').innerText()), 89)
   assert.deepEqual(errors, [], 'no JS exceptions')
