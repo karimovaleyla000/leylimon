@@ -1,727 +1,113 @@
 <!DOCTYPE html>
-<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Leylimon — şəxsi maliyyə</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2232%22%20height%3D%2226%22%20rx%3D%227%22%20fill%3D%22%23176759%22%2F%3E%3Cpath%20d%3D%22M8%208V6a3%203%200%200%201%203-3h17%22%20fill%3D%22none%22%20stroke%3D%22%23176759%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M27%2017h10v10H27a5%205%200%200%201%200-10Z%22%20fill%3D%22%23a6dfcd%22%2F%3E%3Ccircle%20cx%3D%2229%22%20cy%3D%2222%22%20r%3D%221.5%22%20fill%3D%22%23176759%22%2F%3E%3C%2Fsvg%3E"><style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#172337;background:#f4f7f9;line-height:1.45}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}header{background:#152f31;color:white;padding:26px 20px}header>div,main{max-width:1180px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:1.35rem;font-weight:800;letter-spacing:-.04em}.brand span{color:#a8e4c5}h1{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.05em;margin:22px 0 3px}header p{margin:0;color:#c5d9d3}main{padding:24px 20px 60px}.toolbar,.row,.section-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin-bottom:20px}.month{display:flex;align-items:center;gap:8px}.month input{width:155px}.btn,button{border:1px solid #d5e0e0;border-radius:9px;background:white;color:#243b3a;padding:9px 13px;font-weight:650}.primary{background:#176b53;color:white;border-color:#176b53}.danger{color:#b12f3a}.small{font-size:.85rem;padding:6px 9px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card,.panel{background:white;border:1px solid #e1e9e8;border-radius:15px;padding:20px;box-shadow:0 4px 18px #173c2d08}.card small,.muted{color:#71817f}.card strong{display:block;font-size:1.65rem;letter-spacing:-.04em;margin:9px 0 3px}.green{color:#16805b}.red{color:#bd3e4a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.panel h2{font-size:1.12rem;margin:0}.section-head{justify-content:space-between;margin-bottom:18px}.sub{font-size:.88rem;color:#71817f;margin:4px 0 0}.empty{color:#71817f;padding:26px 0;text-align:center}.bar{height:8px;background:#edf2f1;border-radius:10px;overflow:hidden;margin:7px 0 4px}.bar i{display:block;height:100%;background:#2c9272;border-radius:10px}.category{margin-bottom:17px}.category .row{justify-content:space-between}.badge{font-size:.8rem;font-weight:700;color:#a36309}.over{color:#bd3e4a}.list{margin-top:16px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}input,select{width:100%;border:1px solid #d6e1df;border-radius:9px;padding:10px;background:white;color:#172337}label{display:block;font-size:.88rem;font-weight:650;color:#425855}label input,label select{margin-top:6px}.transaction{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #edf1f0}.transaction:last-child{border:0}.transaction strong{display:block}.transaction small{color:#71817f}.amount{font-weight:750;white-space:nowrap}.actions{display:flex;gap:5px}.settings{margin-top:16px}.settings summary{cursor:pointer;font-weight:750}.settings-content{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}.settings h3{font-size:1rem}.catrow{display:flex;align-items:center;gap:6px;margin:8px 0}.catrow span{flex:1;overflow-wrap:anywhere}.notice{font-size:.85rem;color:#71817f;margin-top:20px}dialog{border:0;border-radius:16px;padding:0;width:min(540px,calc(100% - 28px));box-shadow:0 20px 70px #0c201f55}dialog::backdrop{background:#10272699}.modal{padding:24px}.modal h2{margin:0 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}.modal .row{justify-content:flex-end;margin-top:22px}.error{color:#b12f3a;font-size:.9rem}.limitrow{margin:12px 0}.limitrow .row{justify-content:space-between}.limitrow input{width:120px}.note{font-size:.84rem;color:#71817f}@media(max-width:750px){.cards{grid-template-columns:repeat(2,1fr)}.grid,.settings-content{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.transaction{grid-template-columns:1fr auto}.actions{grid-column:1/-1}.card{padding:15px}.card strong{font-size:1.35rem}header{padding-top:20px}}@media(max-width:400px){.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.toolbar .primary{width:100%}}
-
-:root{color-scheme:light;--bg:#f2f6f6;--surface:#fff;--text:#1c3034;--muted:#526b6e;--line:#cddbd9;--accent:#176759;--soft:#e5f1ee;--income:#176d4f;--expense:#a32e3e;--warning:#805000;--track:#e2ebe9}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#18272e;--surface:#23363d;--text:#edf4f2;--muted:#bed0ce;--line:#536b6d;--accent:#9fe2ce;--soft:#304d4a;--income:#9ce2bb;--expense:#ffb5bc;--warning:#ffcf7d;--track:#41565a}
-body{background:var(--bg);color:var(--text);font-size:16px;font-variant-numeric:tabular-nums}header{background:var(--surface);color:var(--text);border-bottom:1px solid var(--line);padding:18px 20px}header h1,header p,header .top small{display:none}.brand span{color:var(--accent)}main{max-width:1150px}.card,.panel{background:var(--surface);border-color:var(--line);box-shadow:none}button,input,select{min-height:44px;background:var(--surface);border-color:var(--line);color:var(--text)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #55a999;outline-offset:2px}.primary{background:#176759;color:#fff;border-color:#176759}.small{font-size:.9rem}.card small,.muted,.sub,.empty,.notice,.note,.transaction small{color:var(--muted)}label{color:var(--text)}.green{color:var(--income)}.red,.danger,.over,.error{color:var(--expense)}.badge{color:var(--warning)}.bar{background:var(--track)}.bar i{background:#328778}.cards{grid-template-columns:repeat(3,1fr)}.card:first-child{grid-column:1/-1;background:var(--soft)}.card:first-child strong{font-size:clamp(2.2rem,6vw,3.6rem)}.card strong{text-align:right}.card small{display:block}.category .row span,.amount{text-align:right;font-variant-numeric:tabular-nums}.settings summary{min-height:44px;display:flex;align-items:center}dialog{background:var(--surface);color:var(--text);max-height:90vh;overflow:auto}.cat-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cat-buttons button{font-size:.9rem;font-weight:600}.cat-buttons button[aria-pressed="true"]{background:var(--soft);border:2px solid var(--accent);color:var(--text)}.navigation{display:flex;gap:6px}.navigation a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 13px;border-radius:9px;color:var(--text);text-decoration:none;font-weight:650}.navigation a:hover{background:var(--soft)}.theme-toggle{margin-left:auto}.floating-add{display:none}html{scroll-behavior:smooth}section,details{scroll-margin-top:20px}
-@media(min-width:900px){header{position:fixed;left:0;top:0;bottom:0;width:210px;border-right:1px solid var(--line);border-bottom:0}.top{display:block}.navigation{flex-direction:column;margin-top:35px}.navigation a{justify-content:flex-start}.theme-toggle{margin:20px 0 0}main{margin-left:210px;padding:28px}.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:899px){header .top{display:flex}.navigation{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--surface);border-top:1px solid var(--line);justify-content:space-around;padding:5px 2px max(5px,env(safe-area-inset-bottom));gap:0}.navigation a{font-size:.75rem;min-width:0;padding:8px 5px;flex:1}.navigation a:nth-child(2){margin-right:56px}.floating-add{display:block;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:6;width:54px;height:54px;border-radius:50%;padding:0;font-size:2rem;background:#176759;color:white;border:3px solid var(--surface);box-shadow:0 4px 12px #0003}.toolbar #add{display:none}main{padding-bottom:100px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.card:first-child{grid-column:1/-1}.card:last-child{grid-column:1/-1}.filters{grid-template-columns:1fr 1fr}.theme-toggle{margin-left:auto}.settings-content{grid-template-columns:1fr}.transaction{grid-template-columns:1fr auto}.actions{grid-column:1/-1}}
-
-.brand{display:flex;align-items:center;gap:10px}.logo-mark{width:38px;height:38px;flex:none}.logo-mark svg{display:block;width:100%;height:100%}.brand .logo-name{color:var(--text)}.brand .logo-name span{color:var(--accent)}:root[data-theme="dark"] .logo-mark svg rect{fill:#9fe2ce}:root[data-theme="dark"] .logo-mark svg path:first-of-type{stroke:#9fe2ce}:root[data-theme="dark"] .logo-mark svg path:nth-of-type(2){fill:#32665b}:root[data-theme="dark"] .logo-mark svg circle{fill:#d6f6ea}
-.illustration{display:block;width:112px;height:92px;max-width:100%;margin:0 auto 10px;color:var(--accent)}.budget-art{width:74px;height:62px;margin:0;color:var(--accent);flex:none}.section-head>svg{margin-left:auto}.cat-icon{width:20px;height:20px;display:inline-block;vertical-align:-4px;flex:none;color:var(--accent)}.cat-buttons button{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere}.category strong{min-width:0;overflow-wrap:anywhere}.category .row{gap:4px}.category .row span{overflow-wrap:anywhere}.card strong{overflow-wrap:anywhere}.grid>*{min-width:0}.transaction>*{min-width:0}.transaction small{overflow-wrap:anywhere}.filters>*{min-width:0}.month{max-width:100%}.feedback{position:fixed;z-index:10;top:18px;right:18px;display:flex;align-items:center;gap:9px;padding:12px 16px;border-radius:14px;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:0 6px 20px #0002;pointer-events:none}.feedback svg{width:34px;height:34px;color:var(--accent)}.feedback .coin{animation:coin-fall .5s ease-out both}.feedback .check{animation:check-in .35s ease-out both}.bar.animate i{transform-origin:left;animation:fill-bar .5s ease-out both}.warn-icon{display:inline-block;transform-origin:50% 65%}.warn-icon.shake{animation:shake .45s ease-in-out both}
-@keyframes fill-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes coin-fall{from{transform:translateY(-15px);opacity:0}to{transform:translateY(0);opacity:1}}@keyframes check-in{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}50%{transform:rotate(10deg)}75%{transform:rotate(-5deg)}}
-@media(max-width:400px){.filters{grid-template-columns:1fr}.card:first-child strong{font-size:clamp(1.7rem,9vw,2.2rem)}.top{gap:5px}.theme-toggle{padding:8px;font-size:.85rem}.month input{min-width:0}.navigation a{font-size:.7rem}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-[hidden]{display:none!important}body{line-height:1.6}.landing{background:var(--bg);color:var(--text)}.landing p{max-width:70ch;color:var(--muted);margin:0 0 1rem}.landing h1,.landing h2,.landing h3{line-height:1.2;letter-spacing:-.035em;margin:0 0 1rem}.landing h1{font-size:clamp(2.3rem,6vw,4.5rem)}.landing h2{font-size:clamp(1.7rem,3.5vw,2.7rem)}.landing h3{font-size:1.15rem}.landing-wrap{width:min(1120px,100% - 40px);margin:auto}.landing-top{background:var(--surface);border-bottom:1px solid var(--line)}.landing-top .landing-wrap{min-height:76px;display:flex;align-items:center;gap:20px}.landing-top .brand{margin-right:auto}.landing-nav{display:flex;gap:8px;align-items:center}.landing-nav a,.landing-footer a{color:var(--text);text-decoration:none;padding:8px}.landing-nav a:hover,.landing-footer a:hover{text-decoration:underline}.landing-nav button{white-space:normal}.menu-trigger{display:none}.landing section{padding:76px 0}.landing section:nth-of-type(even){background:var(--surface)}.landing .eyebrow{font-weight:750;color:var(--accent);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}.landing .hero{padding:90px 0}.hero-grid,.land-split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}.hero p{font-size:1.1rem}.landing .cta-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:12px 20px}.illustration-box,.mock-card,.land-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}.illustration-box{background:var(--soft);min-height:260px;display:grid;place-items:center}.illustration-box svg{width:min(260px,100%);height:auto;color:var(--accent)}.land-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.landing section:nth-of-type(even) .land-card,.landing section:nth-of-type(even) .mock-card{background:var(--bg)}.land-card p:last-child,.mock-card p:last-child{margin-bottom:0}.land-card .symbol{color:var(--accent);font-size:1.5rem;display:block;margin-bottom:12px}.mock-card .mock-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:13px 0}.mock-card strong{font-variant-numeric:tabular-nums}.mock-card .bar{margin-bottom:15px}.demo-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demo-result{grid-column:1/-1;font-size:1.3rem;font-weight:750;color:var(--text)}.demo-error{grid-column:1/-1;color:var(--expense)}.land-list{padding-left:1.3em;color:var(--muted)}.land-list li{margin:10px 0}.faq-list{max-width:760px}.faq-list details{border-bottom:1px solid var(--line);padding:14px 0}.faq-list summary{cursor:pointer;font-weight:700;padding:8px 0}.faq-list p{padding:10px 0 0}.landing-footer{background:var(--surface);border-top:1px solid var(--line);padding:38px 0}.landing-footer .landing-wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}.landing-footer nav{display:flex;gap:8px;flex-wrap:wrap}.landing-footer .brand{margin-bottom:12px}.landing .comparison{overflow-x:auto;max-width:100%}.landing table{border-collapse:collapse;width:100%;min-width:550px}.landing td,.landing th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.landing .last-cta{text-align:center}.landing .last-cta p{margin-left:auto;margin-right:auto}.return-intro{width:100%;margin-top:12px}.landing .lead{max-width:58ch}.landing input{max-width:100%;min-width:0}.landing *{min-width:0}@media(max-width:899px){.return-intro{width:auto;margin:0 0 0 auto}.landing-top .landing-wrap{flex-wrap:wrap;padding:12px 0}.menu-trigger{display:inline-block}.landing-nav{display:none;flex-basis:100%;flex-direction:column;align-items:stretch}.landing-nav.open{display:flex}.landing-nav a{padding:10px}.hero-grid,.land-split{grid-template-columns:1fr;gap:28px}.land-cards{grid-template-columns:1fr}.landing .hero{padding:54px 0}.landing section{padding:55px 0}.landing-footer .landing-wrap{display:block}.landing-footer nav{margin-top:20px}.demo-form{grid-template-columns:1fr}.demo-result,.demo-error{grid-column:auto}}
-@media(max-width:600px){.landing .comparison{overflow:visible}.landing table,.landing tbody,.landing tr,.landing th,.landing td{display:block;width:100%;min-width:0}.landing thead{display:none}.landing tr{padding:14px 0;border-bottom:1px solid var(--line)}.landing td,.landing th{border:0;padding:4px 0}.landing td{overflow-wrap:anywhere}main,.panel,.card{min-width:0}.transaction{grid-template-columns:minmax(0,1fr) auto}.amount{white-space:normal;overflow-wrap:anywhere}.navigation a{overflow-wrap:anywhere}}
-
-/* Leylimon — istinadlardan ilhamlanan yenilənmiş görünüş */
-:root{--bg:#f5f4f9;--surface:#ffffff;--text:#202031;--muted:#646579;--line:#e4e2ed;--accent:#6449be;--soft:#efebfc;--income:#137956;--expense:#ae3d56;--warning:#81500a;--track:#eceaf3}
-:root[data-theme="dark"]{--bg:#14141d;--surface:#20212b;--text:#f4f3fa;--muted:#c0c0d1;--line:#464654;--accent:#c8b9ff;--soft:#313047;--income:#99e5bd;--expense:#ffbbc9;--warning:#ffce7d;--track:#383846}
-body{letter-spacing:-.012em}.card,.panel,.land-card,.mock-card{border-radius:20px;box-shadow:0 8px 26px rgba(42,34,74,.045)}.panel{padding:24px}.card{padding:22px}.card:first-child{background:linear-gradient(125deg,#6246b4,#8b6ee0);border:0;color:white;position:relative;overflow:hidden}.card:first-child:after{content:'';position:absolute;width:180px;height:180px;border:1px solid #ffffff36;border-radius:50%;right:-50px;top:-85px;box-shadow:0 0 0 26px #ffffff0b,0 0 0 54px #ffffff09;pointer-events:none}.card:first-child small,.card:first-child strong,.card:first-child .red{color:white}.card:first-child strong{text-align:left;position:relative;z-index:1}.card:not(:first-child) strong{text-align:left}.card:not(:first-child) small:first-child{font-weight:650}.cards{gap:14px}.toolbar{margin-bottom:20px}.month{background:var(--surface);padding:5px;border:1px solid var(--line);border-radius:15px;box-shadow:0 4px 16px #29204408}.month button,.month input{border:0;background:transparent}.month input{text-align:center}.primary,.floating-add{background:#6042b2;border-color:#6042b2;color:#fff}.primary:hover,.floating-add:hover{background:#4c3395}.logo-mark svg rect{fill:#6548ba}.logo-mark svg path:first-of-type{stroke:#6548ba}.logo-mark svg path:nth-of-type(2){fill:#d6c9ff}.logo-mark svg circle{fill:#6548ba}:root[data-theme="dark"] .logo-mark svg rect{fill:#c8b9ff}:root[data-theme="dark"] .logo-mark svg path:first-of-type{stroke:#c8b9ff}:root[data-theme="dark"] .logo-mark svg path:nth-of-type(2){fill:#594481}:root[data-theme="dark"] .logo-mark svg circle{fill:#f4efff}.bar{height:9px}.bar i{background:linear-gradient(90deg,#7256cc,#ab92ea)}.section-head h2{letter-spacing:-.035em}.category{padding-bottom:4px}.category .cat-icon{background:var(--soft);border-radius:10px;padding:5px;width:34px;height:34px;vertical-align:middle}.transaction{padding:16px 0}.transaction strong{font-weight:700}.navigation a{border-radius:12px}.navigation a:hover{color:var(--accent)}.navigation a:before{display:inline-block;min-width:24px;font-size:1.1rem;color:var(--accent)}.navigation a:nth-child(1):before{content:'◫'}.navigation a:nth-child(2):before{content:'☷'}.navigation a:nth-child(3):before{content:'◉'}.navigation a:nth-child(4):before{content:'⚙'}.cat-buttons button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--soft)}.landing .hero{background:radial-gradient(circle at 80% 25%,#e6dcff 0,transparent 32%),var(--bg)}.landing .eyebrow{letter-spacing:.1em}.landing .illustration-box{border:0;background:linear-gradient(145deg,#ebe5fb,#dcd4f5);border-radius:30px;min-height:330px}.landing .illustration-box svg{color:#6548ba}:root[data-theme="dark"] .landing .illustration-box{background:linear-gradient(145deg,#3b3354,#29273b)}:root[data-theme="dark"] .landing .illustration-box svg{color:#c8b9ff}.landing .mock-card,.landing .land-card{border-color:var(--line)}.landing .mock-card .bar i{background:linear-gradient(90deg,#7256cc,#b49cee)}.landing section:nth-of-type(even) .land-card,.landing section:nth-of-type(even) .mock-card{background:var(--bg)}.landing-top{background:var(--surface)}.landing .cta-button{border-radius:13px}.landing .last-cta .landing-wrap{background:var(--soft);border-radius:26px;padding:55px 24px}.landing .last-cta{background:transparent!important}.landing-nav a,.landing-footer a{border-radius:8px}.landing-nav a:hover{background:var(--soft);text-decoration:none}.feedback svg,.cat-icon,.illustration,.budget-art{color:var(--accent)}
-@media(min-width:900px){#calculator>header{width:230px;background:var(--surface)}#calculator>main{margin-left:230px;padding:32px 40px 70px}.navigation{gap:6px}.navigation a{gap:8px;min-height:50px}.return-intro{margin-top:14px}.grid{gap:18px}}
-@media(max-width:899px){#calculator>header{padding:16px 20px;background:var(--bg);border:0}.navigation{border-radius:20px 20px 0 0;box-shadow:0 -5px 22px #25213b0c}.navigation a{flex-direction:column;gap:0;line-height:1.15;min-height:52px}.navigation a:before{font-size:1.2rem}.floating-add{bottom:29px;box-shadow:0 6px 18px #4d329666}.cards{gap:10px}.card{padding:18px}.card:first-child{min-height:142px}.card:first-child strong{margin:8px 0;font-size:clamp(2rem,9vw,3.2rem)}.card:last-child{grid-column:1/-1}.panel{padding:19px}.landing .illustration-box{min-height:250px}.landing .last-cta .landing-wrap{padding:38px 20px}}
-@media(max-width:360px){.navigation a{font-size:.65rem}.month input{width:138px}.landing-top .brand{font-size:1.15rem}.landing-top .logo-mark{width:32px;height:32px}}
-
-
-/* Leylimon visual system */
-:root {
-  --bg:#f1f2eb; --surface:#fafaf6; --text:#18241f; --muted:#4b6057;
-  --line:#c8d1c6; --accent:#215b47; --soft:#e0eadf; --track:#dce5db;
-  --income:#216746; --expense:#9d3445; --warning:#795417;
-  --mint:#caedb9; --ink:#101d17; --hero-text:#f5f6ec;
-  --ease:cubic-bezier(.2,.65,.24,1); --wrap:min(1320px,calc(100% - 112px));
-}
-:root[data-theme="dark"] {
-  --bg:#0d1713; --surface:#15221b; --text:#f0f4e9; --muted:#b4c3b7;
-  --line:#32463b; --accent:#c6eab6; --soft:#20362a; --track:#2d4437;
-  --income:#afe1b0; --expense:#ffb7bb; --warning:#f4d38f;
-}
-body {font-family:Inter,system-ui,-apple-system,sans-serif; letter-spacing:-.018em}
-:where(button,a,input,select,summary):focus-visible {outline:3px solid var(--accent);outline-offset:4px}
-button,input,select {border-radius:4px}
-button {transition:background-color .22s,color .22s,border-color .22s,translate .28s var(--ease)}
-button:hover {border-color:var(--accent);background:var(--soft)}
-.primary,.floating-add {background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.primary:hover,.floating-add:hover {background:var(--text);color:var(--bg);border-color:var(--text)}
-.logo-mark {width:30px;height:30px}
-.logo-mark svg rect {fill:currentColor}
-.logo-mark svg path:first-of-type {stroke:currentColor}
-.logo-mark svg path:nth-of-type(2) {fill:var(--mint)}
-.logo-mark svg circle {fill:var(--ink)}
-.brand {font-size:1.4rem;font-weight:850;letter-spacing:-.075em;white-space:nowrap}
-.landing-wrap {width:var(--wrap)}
-.landing h2 {font-size:clamp(2.6rem,6.1vw,6rem);line-height:.99;letter-spacing:-.075em;text-wrap:balance}
-.landing p {line-height:1.7}
-.landing .eyebrow {font-family:ui-monospace,monospace;color:var(--accent);font-size:.74rem;font-weight:700;letter-spacing:.14em;margin-bottom:20px}
-:root {
-  --hero-bg:#edf1e7;
-  --hero-heading:#182e27;
-  --hero-secondary:#405b51;
-  --hero-accent:#276b56;
-  --hero-action:#244c3e;
-  --hero-action-text:#f4faed;
-  --hero-rim:#b9c9ba;
-  --hero-signal:#d6ed9e;
-  --hero-light:#fff9d493;
-}
-:root[data-theme="dark"] {
-  --hero-bg:#263f36;
-  --hero-heading:#f4f6e8;
-  --hero-secondary:#d4e4d6;
-  --hero-accent:#d6ed9e;
-  --hero-action:#d6ed9e;
-  --hero-action-text:#233a2c;
-  --hero-rim:#678577;
-  --hero-light:#a6e8b74f;
-}
-.landing .landing-top {
-  position:relative;z-index:9;background:var(--hero-bg);border:0;color:var(--hero-heading);
-  transition:background-color .55s var(--ease),color .4s;
-}
-.landing-top .landing-wrap {min-height:76px;gap:20px}
-.landing-top .brand {order:0;color:var(--hero-accent)}
-.landing-top .brand .logo-name {color:var(--hero-heading)}
-.landing-top .brand .logo-name span {color:var(--hero-accent)}
-#landing .landing-top .logo-mark svg rect {fill:var(--hero-accent)}
-#landing .landing-top .logo-mark svg path:first-of-type {stroke:var(--hero-accent)}
-#landing .landing-top .logo-mark svg path:nth-of-type(2) {fill:var(--hero-signal)}
-#landing .landing-top .logo-mark svg circle {fill:#233a2c}
-.landing-top button:not(.primary) {background:transparent;border-color:var(--hero-rim);color:var(--hero-heading);font-size:.8rem}
-.landing-top button:not(.primary):hover {background:var(--soft)}
-#landingTheme {order:2;min-width:100px;border-radius:999px;white-space:nowrap}
-#landingTheme .theme-icon {
-  display:inline-block;width:12px;height:12px;margin-right:.45em;vertical-align:-1px;border-radius:50%;
-  border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);
-  transition:transform .42s var(--ease);
-}
-:root[data-theme="dark"] #landingTheme .theme-icon {transform:rotate(30deg)}
-#menuTrigger {order:3}
-.landing-nav {order:1;gap:16px}
-.landing-nav a {position:relative;color:var(--hero-heading);border-radius:0;font-size:.88rem;white-space:nowrap;font-weight:660}
-.landing-nav a::after {content:"";position:absolute;inset:auto 8px 4px;height:2px;background:var(--hero-accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.landing-nav a:hover {background:none;color:var(--hero-accent)}
-.landing-nav a:hover::after,.landing-nav a:focus-visible::after {transform:scaleX(1)}
-.landing .landing-nav .cta-button {min-height:40px;padding:8px 15px;font-size:.82rem;border-radius:999px}
-.landing .hero {
-  position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100svh - 76px);
-  padding:clamp(24px,4.5vh,64px) 0 70px;overflow:hidden;color:var(--hero-heading);background:var(--hero-bg);
-  transition:background-color .55s var(--ease),color .4s;
-}
-.landing .hero:before {
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.75;
-  background:radial-gradient(ellipse 470px 390px at var(--light-x,70%) var(--light-y,58%),var(--hero-light),transparent 77%);
-}
-.hero-grid {position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:clamp(16px,3.25vw,54px);align-items:center}
-.hero-copy {position:relative;z-index:2}
-.landing .hero .hero-kicker {padding:0;border:0;background:none;color:var(--hero-accent);display:flex;align-items:center;gap:10px;margin-bottom:clamp(14px,2vw,24px)}
-.hero-kicker span {width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 16%,transparent)}
-.landing .hero h1 {margin:0 0 20px;font-size:clamp(3rem,6.65vw,6.9rem);max-width:none;line-height:.94;letter-spacing:-.074em;color:var(--hero-heading);font-weight:850}
-.landing .hero h1 .title-mask {display:block;overflow:hidden;padding:0 .09em .17em .025em;margin:0 -.09em -.15em -.025em;color:inherit}
-.title-mask>b {display:block;font-weight:inherit}
-.landing .hero h1 .title-mask:nth-child(n+2) {color:var(--hero-accent)}
-.landing .hero h1 .title-mask:nth-child(3)>b {font-style:italic;letter-spacing:-.09em}
-.landing .hero-copy>p:not(.eyebrow) {font-size:clamp(.98rem,1.25vw,1.15rem);color:var(--hero-secondary);line-height:1.58;max-width:42ch;margin-bottom:0}
-.hero-actions {display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:24px}
-.landing .cta-button {border-radius:999px}
-.landing .hero-primary,.landing-top .primary {background:var(--hero-action);border-color:var(--hero-action);color:var(--hero-action-text)}
-.landing .hero-primary {padding:13px 18px 13px 22px;box-shadow:none;gap:18px}
-.landing .hero-primary:hover,.landing-top .primary:hover {background:var(--hero-heading);border-color:var(--hero-heading)}
-.hero-primary .hero-arrow {position:relative;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--hero-signal);color:#233a2c;transition:transform .35s var(--ease)}
-.hero-primary .hero-arrow::before {
-  content:"";width:8px;height:8px;border-top:2px solid;border-right:2px solid;transform:translate(-1px,1px);
-}
-.hero-primary .hero-arrow::after {content:"";position:absolute;width:12px;height:2px;background:currentColor;transform:rotate(-45deg)}
-.hero-primary:hover .hero-arrow,.hero-primary:focus-visible .hero-arrow {transform:rotate(-14deg)}
-.hero-secondary {color:var(--hero-heading);font-size:.9rem;font-weight:730;text-decoration:none;text-underline-offset:5px}
-.hero-secondary:hover,.hero-secondary:focus-visible {text-decoration:underline}
-.hero-points {display:flex;flex-wrap:wrap;margin-top:20px;color:var(--hero-secondary);gap:7px 13px;font-size:.76rem}
-.hero-points span {display:inline-flex;align-items:center;gap:6px}
-.hero-points b {display:grid;place-items:center;border-radius:50%;background:var(--hero-signal);color:#22392c;width:17px;height:17px}
-.hero-scene {position:relative;align-self:center;min-height:clamp(390px,48vw,650px);isolation:isolate}
-.hero-scene::before {
-  content:"";position:absolute;inset:7% 1% 0 4%;z-index:-2;background:var(--hero-signal);
-  clip-path:polygon(14% 0,100% 0,100% 89%,88% 100%,0 100%,0 12%);
-  transform:translate3d(var(--plate-x,0px),var(--plate-y,0px),0) rotate(2deg);
-}
-.hero-media {
-  position:absolute;inset:0 5% 6% 0;overflow:hidden;background:#b8c9b5;transform:translate3d(var(--stage-x,0px),var(--stage-y,0px),0);
-  clip-path:polygon(12% 0,100% 0,100% 89%,88% 100%,0 100%,0 12%);
-}
-.hero-media img {
-  display:block;width:100%;height:100%;object-fit:cover;object-position:11% 51%;filter:saturate(.87) contrast(.97);
-  transform:translate3d(var(--photo-x,0px),calc(var(--photo-y,0px) + var(--scroll-drift,0px)),0) scale(1.1);
-}
-.hero-media::after {
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 45% 40% at var(--scene-light-x,68%) var(--scene-light-y,42%),#fffed26b,transparent 92%),linear-gradient(150deg,#46836c27,transparent 36%,#174c3c26);
-  mix-blend-mode:screen;opacity:.75;
-}
-.hero-object {margin:0;perspective:950px;position:absolute;right:0;bottom:0;width:min(66%,335px);z-index:2;pointer-events:none}
-.hero-ledger {
-  position:relative;overflow:hidden;transform-style:preserve-3d;transform:rotateX(var(--tilt-x,4deg)) rotateY(var(--tilt-y,-8deg));
-  padding:clamp(14px,2vw,25px);border:1px solid #eef9e587;border-radius:12px;
-  background:linear-gradient(135deg,#3a6454f2,#264639fa 78%);box-shadow:0 20px 48px #162e3b52;color:#f4f9ef;
-}
-.hero-ledger::before {
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 45% 55% at var(--light-x,65%) var(--light-y,40%),#ebffbc4d,transparent);
-}
-.hero-ledger small {display:block;font-size:.73rem;color:#e3f0e4}
-.hero-ledger strong {font-size:clamp(1.6rem,3.1vw,3rem);line-height:1.28;letter-spacing:-.07em;display:block;color:var(--hero-signal)}
-.hero-ledger-top {display:flex;justify-content:space-between;gap:8px;padding-bottom:8px;margin-bottom:8px}
-.hero-ledger-top span {font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.08em;color:var(--hero-signal)}
-.ledger-chart {height:clamp(38px,6vw,77px);display:flex;align-items:flex-end;gap:5%;margin:9px 0 12px}
-.ledger-chart i {background:linear-gradient(0deg,#81a57f,var(--hero-signal));flex:1;height:var(--h);transform-origin:bottom;border-radius:3px 3px 0 0}
-.hero-ledger .ledger-labels {display:flex;justify-content:space-between;gap:7px}
-.hero-bottom {position:absolute;bottom:19px;left:50%;translate:-50% 0;display:flex;justify-content:flex-end;align-items:center;font:.73rem ui-monospace,monospace;color:var(--hero-secondary)}
-.hero-bottom a {color:inherit;text-decoration:none;min-height:30px;display:inline-flex;align-items:center;gap:10px}
-.hero-bottom a:hover {color:var(--hero-heading);text-decoration:underline}
-.hero-bottom a span {transition:transform .28s var(--ease)}
-.hero-bottom a:hover span {transform:translateY(4px)}
-.intro-loader {display:none;position:fixed;inset:0;z-index:25;place-items:center;background:#d6ed9e;color:#243d31;pointer-events:none}
-.cinema-intro .intro-loader {display:grid;animation:loader-away .83s var(--ease) both}
-.intro-loader strong {font-size:clamp(3rem,9vw,7.3rem);font-weight:850;letter-spacing:-.085em;animation:loader-brand .55s var(--ease) both}
-.cinema-intro .landing-top .landing-wrap {animation:rise-in .72s .35s var(--ease) both}
-.cinema-intro .hero-scene {animation:scene-in 1.12s .25s var(--ease) both}
-.cinema-intro .hero-media img {animation:zoom-in 1.4s .26s var(--ease) both}
-.cinema-intro .title-mask>b {animation:title-in .92s calc(.38s + var(--order,0) * 85ms) var(--ease) both}
-.cinema-intro :is(.hero-copy>p,.hero-actions,.hero-points,.hero-bottom) {animation:rise-in .73s .61s var(--ease) both}
-.cinema-intro .hero-object {animation:ledger-in 1.05s .49s var(--ease) both}
-.cinema-intro .ledger-chart i {animation:bar-in .58s calc(.62s + var(--bar-order,0) * 48ms) var(--ease) both}
-@keyframes loader-away {0%,42%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}76%{clip-path:polygon(0 0,100% 0,100% 35%,0 60%)}100%{clip-path:polygon(0 0,100% 0,100% 0,0 0);visibility:hidden}}
-@keyframes loader-brand {from{transform:translateY(24px) skewY(5deg);opacity:.25}to{transform:none;opacity:1}}
-@keyframes scene-in {from{clip-path:inset(13% 0 12% 85%);opacity:.28}to{clip-path:inset(-15%);opacity:1}}
-@keyframes zoom-in {from{scale:1.24}to{scale:1}}
-@keyframes title-in {from{transform:translateY(110%) skewY(7deg)}to{transform:none}}
-@keyframes rise-in {from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
-@keyframes ledger-in {from{opacity:0;transform:translate3d(26px,40px,0) rotate(5deg)}to{opacity:1;transform:none}}
-@keyframes bar-in {from{transform:scaleY(0)}to{transform:scaleY(1)}}
-.landing section:not(.hero) {padding:clamp(50px,7vw,100px) 0}
-.landing section:nth-of-type(even):not(.hero) {background:transparent}
-.landing .land-split {grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,7vw,100px)}
-#problem .land-split>p {font-size:1.1rem}
-.landing .land-cards {gap:clamp(12px,2vw,24px);margin-top:34px}
-.landing .land-card,.landing section:nth-of-type(even) .land-card {background:var(--surface);border:0;border-radius:18px;box-shadow:none;padding:29px clamp(15px,3vw,38px);transition:background-color .3s,transform .3s var(--ease)}
-.landing .feature-card {background:var(--soft)}
-.landing .feature-card:hover,.landing .feature-card:focus-within {transform:translateY(-4px)}
-.feature-card a {display:inline-flex;align-items:baseline;gap:10px;color:var(--text);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:5px}
-.feature-card a span {display:inline-block;position:relative;flex:none;width:.75em;height:.75em;color:var(--accent)}
-.feature-card a span::before {content:"";position:absolute;right:0;top:0;width:58%;height:58%;border-top:2px solid;border-right:2px solid}
-.feature-card a span::after {content:"";position:absolute;top:46%;right:0;width:95%;height:2px;background:currentColor;transform:rotate(-45deg)}
-.feature-card a:hover {color:var(--accent)}
-.landing .land-card .symbol {font-size:2.1rem;margin-bottom:25px}
-.landing .land-card h3 {font-size:clamp(1.25rem,2.5vw,1.8rem);letter-spacing:-.05em}
-.landing .mock-card,.landing section:nth-of-type(even) .mock-card {border:0;border-radius:18px;box-shadow:none;background:var(--surface);padding:clamp(16px,3vw,34px)}
-.landing .sample-total {background:var(--ink);color:var(--hero-text);padding:clamp(22px,4vw,48px)}
-.landing .sample-total .note,.landing .sample-total .green {color:var(--mint)}
-.landing .sample-total .red {color:#ffb7bb}
-.sample-total .sample-balance {display:block;color:var(--mint);font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.07em;margin:.15em 0 .5em}
-.landing .sample-total .mock-line:last-child {margin-bottom:0}
-.landing .faq-list details {border:0;margin-bottom:8px;padding:12px 18px;border-radius:12px;background:var(--surface)}
-.landing-footer {border-top:0}
-.landing .mock-card .bar i,.bar i {background:var(--accent)}
-.landing .last-cta .landing-wrap {background:var(--ink);color:var(--hero-text);border-radius:4px;padding:clamp(35px,7vw,90px) 20px}
-.landing .last-cta p {color:#d9e6d6}
-.landing .last-cta button {background:var(--mint);color:var(--ink)}
-.landing-footer {padding-bottom:45px}
-.pending-reveal {opacity:.01;transform:translateY(28px)}
-.scroll-reveal {transition:opacity .62s var(--ease),transform .62s var(--ease)}
-.scroll-reveal:focus-within {opacity:1;transform:none}
-.scroll-reveal:not(.pending-reveal) .feature-card {animation:rise-in .55s var(--ease) backwards}
-.scroll-reveal:not(.pending-reveal) .feature-card:nth-child(2) {animation-delay:85ms}
-.scroll-reveal:not(.pending-reveal) .feature-card:nth-child(3) {animation-delay:170ms}
-.cinematic-enter {animation:rise-in .38s var(--ease) both}
-/* The native pointer stays available for text selection and form controls. */
-.pointer-orbit,.pointer-core {
-  position:fixed;inset:0 auto auto 0;pointer-events:none;z-index:19;opacity:0;
-}
-.pointer-orbit.visible,.pointer-orbit.visible+.pointer-core {opacity:1}
-.pointer-orbit::before,.pointer-orbit span {
-  content:"";position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;
-  border:2px solid #f1ffce;box-shadow:0 0 0 1.5px #23483b,0 0 17px #97cb7870;
-}
-.pointer-orbit::before {transition:scale .28s var(--ease),background-color .25s}
-.pointer-orbit span {opacity:0}
-.pointer-orbit.on-control::before {scale:1.4;background:#b8e88c42}
-.pointer-core::before {content:"";position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#385f35;box-shadow:0 0 0 1.5px #edffd4}
-@media(hover:none),(pointer:coarse) {.pointer-orbit,.pointer-core{display:none!important}}
-#calculator>header {background:var(--surface);color:var(--text);border-color:var(--line)}
-#calculator>main {max-width:1400px}
-#calculator header .brand {color:var(--accent)}
-#calculator .logo-mark svg rect {fill:var(--accent)}
-#calculator .logo-mark svg path:first-of-type {stroke:var(--accent)}
-#calculator .logo-mark svg path:nth-of-type(2) {fill:var(--soft)}
-#calculator .logo-mark svg circle {fill:var(--accent)}
-#calculator header .navigation a {border-radius:4px;font-size:.94rem}
-#calculator header .navigation a:hover,#calculator header .navigation a[aria-current] {background:var(--soft);color:var(--accent)}
-#calculator .navigation a::before {font-size:1rem;text-align:center}
-.finance-banner {position:relative;isolation:isolate;display:flex;min-height:clamp(170px,25vw,310px);align-items:flex-end;padding:clamp(22px,5vw,62px);margin-bottom:22px;border-radius:4px;color:var(--hero-text);background:linear-gradient(90deg,#0d1d16 0%,#0d1d16d6 44%,#14251b4d 100%),radial-gradient(circle at 78% 48%,#668a70,#14281e 55%)}
-.finance-banner::before {content:"";position:absolute;inset:0;z-index:-2;background:var(--workspace-photo) center 60%/cover;filter:grayscale(100%);opacity:.55}
-.finance-banner::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#102419f2 0%,#102419a6 48%,#0c181325 100%);pointer-events:none}
-.finance-banner p {margin:0 0 11px;color:var(--mint);font:700 .72rem ui-monospace,monospace;letter-spacing:.16em}
-.finance-banner h1 {margin:0;font-size:clamp(2.35rem,5vw,5rem);line-height:.96;max-width:13ch;letter-spacing:-.074em}
-.card,.panel,dialog {border-radius:5px;box-shadow:none}
-.card:first-child {background:var(--ink);border-color:#456651;color:var(--hero-text)}
-.card:first-child :is(small,strong) {color:var(--hero-text)}
-.card:first-child .red {color:#ffbdc4}
-.card:first-child strong {color:var(--mint);font-size:clamp(2rem,6vw,4.4rem)}
-.card:first-child::after {width:250px;height:250px;right:-30px;top:-110px;border-color:#caedb958;box-shadow:0 0 0 28px #caedb919,0 0 0 58px #caedb911}
-.panel h2 {font-size:clamp(1.25rem,2.3vw,1.75rem);letter-spacing:-.055em}
-.month {border-radius:4px}
-.month-field {position:relative;min-width:0}
-.month-field #month {width:clamp(130px,43vw,180px);min-width:0}
-#monthLabel {display:none}
-.month-field.is-localized #month {color:transparent;-webkit-text-fill-color:transparent}
-.month-field.is-localized #month::-webkit-datetime-edit {color:transparent}
-.month-field.is-localized #monthLabel {display:flex;align-items:center;justify-content:center;text-align:center;position:absolute;inset:0 30px 0 5px;pointer-events:none;font-size:clamp(.8rem,3.8vw,1rem);font-weight:650}
-.settings :is(h3,summary) {letter-spacing:-.035em}
-.transaction {border-color:var(--line)}
-.transaction strong {overflow-wrap:anywhere}
-.settings-content>* {min-width:0}
-.limitrow input {width:min(110px,100%)}
-.bar {height:6px;border-radius:0}
-.bar i {border-radius:0}
-#calculator dialog::backdrop {background:#0a1714bd}
-#calculator dialog[open] {animation:rise-in .25s var(--ease) both}
-#calculator .sub,#calculator .note {line-height:1.35}
-@media(min-width:900px) {
-  #calculator>header {width:210px;padding:28px 17px}
-  #calculator>main {margin-left:210px;padding:32px clamp(24px,4vw,65px) 90px}
-  #calculator .cards {grid-template-columns:repeat(3,minmax(0,1fr))}
-  #calculator .settings-content {grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:1080px) {
-  :root {--wrap:calc(100% - 64px)}
-  .landing-top .landing-wrap {gap:12px}
-  .landing-nav {gap:2px}
-}
-@media(max-width:899px) {
-  :root {--wrap:calc(100% - 40px)}
-  .landing-top .landing-wrap {min-height:65px;flex-wrap:nowrap;padding:8px 0}
-  .landing-top .landing-nav {position:absolute;inset:100% 0 auto;background:var(--hero-bg);padding:14px 20px 24px;box-shadow:0 10px 25px #132d262b}
-  .landing-top .landing-nav.open {animation:rise-in .26s var(--ease) both}
-  .landing .hero {min-height:calc(100svh - 65px);padding:25px 0 58px}
-  .hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
-  .landing .hero h1 {font-size:clamp(2.9rem,7.15vw,5.6rem)}
-  .landing .land-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
-  #calculator .navigation {border-radius:4px 4px 0 0}
-  #calculator>main {padding-top:10px}
-}
-@media(max-width:640px) {
-  .hero-grid {grid-template-columns:1fr;gap:25px}
-  .hero-scene {min-height:clamp(235px,67vw,390px)}
-  .hero-media {inset:0 4% 6% 0}
-  .landing .hero h1 .title-mask:nth-child(n+2) {display:inline-block;vertical-align:bottom}
-  .landing .hero h1 {font-size:clamp(2.35rem,10.15vw,4.25rem);line-height:.99}
-  .landing .hero-copy>p:not(.eyebrow) {font-size:.96rem}
-  .hero-actions {margin-top:18px;gap:9px 16px}
-  .landing .hero-primary {gap:11px;padding:10px 12px;font-size:.88rem}
-  .hero-points {margin-top:16px}
-  .hero-object {width:min(57%,220px)}
-  .hero-ledger {padding:12px 14px}
-  .hero-ledger-top {margin-bottom:6px;padding-bottom:6px}
-  .ledger-chart {height:37px;margin:6px 0}
-  .hero-ledger strong {font-size:1.5rem}
-  .hero-ledger .ledger-labels small {font-size:.65rem}
-  .hero-media img {object-position:48% 50%}
-
-  .landing .land-split,.landing .land-cards {grid-template-columns:1fr}
-
-  #problem .land-split>p {margin-bottom:0}
-  .finance-banner {min-height:166px}
-}
-@media(max-width:380px) {
-  .hero-actions {flex-direction:row;align-items:center}
-  .hero-secondary {text-align:left;font-size:.82rem}
-  .landing-top .landing-wrap {gap:7px}
-  .landing-top button:not(.primary) {padding-inline:7px}
-  .landing-top .brand {gap:5px}
-}
-@media(prefers-reduced-motion:reduce) {
-  .intro-loader,.pointer-orbit,.pointer-core {display:none!important}
-  .pending-reveal {opacity:1;transform:none}
-  .hero-media,.hero-media img,.hero-scene::before,.hero-ledger {transform:none}
-  #calculator .card,.landing button {translate:none}
-  .landing .feature-card:hover,.landing .feature-card:focus-within {transform:none}
-}
-
-:root {--workspace-photo:url("workspace.webp")}
-</style></head><body><div class="intro-loader" aria-hidden="true"><strong>Leylimon</strong></div><div class="pointer-orbit" aria-hidden="true"><span></span></div><div class="pointer-core" aria-hidden="true"></div><div id="landing" class="landing" hidden>
-<div class="landing-top" id="giris" role="banner"><div class="landing-wrap"><div class="brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="32" height="26" rx="7" fill="#176759"/><path d="M8 8V6a3 3 0 0 1 3-3h17" fill="none" stroke="#176759" stroke-width="3" stroke-linecap="round"/><path d="M27 17h10v10H27a5 5 0 0 1 0-10Z" fill="#a6dfcd"/><circle cx="29" cy="22" r="1.5" fill="#176759"/></svg></span><span class="logo-name">Leyli<span>mon</span></span></div><button type="button" id="landingTheme" aria-pressed="false"><span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Tünd rejim</span></button><button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="landingNav">Menyu ☰</button><nav class="landing-nav" id="landingNav" aria-label="Tanıtım menyusu"><a href="#imkanlar">İmkanlar</a><a href="#nece">Necə işləyir</a><a href="#mexfilik">Məxfilik</a><a href="#suallar">Suallar</a><button class="primary cta-button" data-open-app>Kalkulyatoru aç</button></nav></div></div>
-<section class="hero" id="basla" aria-labelledby="hero-title">
-  <!-- Finance photographs from Unsplash, image IDs 1556742049-0cfed4f6a45d and 1454165804606-c3d57bc86b40. -->
-  <div class="landing-wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow hero-kicker"><span aria-hidden="true"></span> Şəxsi maliyyə</p>
-      <h1 id="hero-title" tabindex="-1"><span class="title-mask"><b>Hər manatın</b></span> <span class="title-mask" style="--order:1"><b>hekayəsini</b></span> <span class="title-mask" style="--order:2"><b>bilin.</b></span></h1>
-      <p>Gəlirlərinizi və xərclərinizi bir yerə toplayın. Pulun hara getdiyini görün, ayınızı daha rahat planlayın.</p>
-      <div class="hero-actions"><button class="primary cta-button hero-primary" data-open-app>Kalkulyatoru aç <span class="hero-arrow" aria-hidden="true"></span></button><a class="hero-secondary" href="#nece">Necə işləyir? <span aria-hidden="true">↓</span></a></div>
-      <div class="hero-points"><span><b aria-hidden="true">✓</b> Qeydiyyatsız</span><span><b aria-hidden="true">✓</b> İnternetsiz işləyir</span><span><b aria-hidden="true">✓</b> Məlumatlar brauzerinizdə</span></div>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gəlir, xərc və aylıq büdcənizi Leylimon-la izləyin.">
+<title>Leylimon — şəxsi maliyyə</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="finance.js"></script>
+<script defer src="motion.js"></script>
+</head>
+<body>
+<!-- Photography: Unsplash, photo IDs 1449824913935-59a10b8d2000, 1556742049-0cfed4f6a45d, 1519501025264-65ba15a82390, 1450101499163-c8848c66ca85, 1501339847302-ac426a4a7cbb, 1485965120184-e220f721d03e and 1497366754035-f200968a6e72. -->
+<div id="intro" class="intro" hidden aria-hidden="true">
+  <div class="intro-lockup"><svg viewBox="0 0 36 32" fill="currentColor"><path class="logo-stem" d="M7 5h13L10 24H2z"/><path class="logo-foot" d="M19 16h14l-5 11H12z"/></svg><span>Leylimon</span></div>
+</div>
+<div id="cursor" class="cursor" aria-hidden="true"><i></i></div>
+<div id="landing" hidden>
+  <div id="giris" class="top-anchor"></div>
+  <header id="masthead" class="masthead">
+    <a class="brand" href="#giris" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a>
+    <div class="mast-actions">
+      <button id="landingTheme" class="mode" type="button" aria-pressed="false"><i aria-hidden="true"></i><span class="theme-label">Tünd rejim</span></button>
+      <button id="menuTrigger" class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="menuDialog" aria-expanded="false">Menyu <i aria-hidden="true"></i></button>
     </div>
-    <div class="hero-scene">
-      <div class="hero-media" aria-hidden="true"><img src="hero.webp" alt="" width="1300" height="868" fetchpriority="high"></div>
-      <figure class="hero-object" aria-label="Aylıq maliyyə icmalı nümunəsi">
-      <div class="hero-ledger">
-        <div class="hero-ledger-top"><small>Aylıq icmal</small><span>NÜMUNƏ</span></div>
-        <small>Ayın fərqi</small><strong>+480,00 ₼</strong>
-        <div class="ledger-chart" aria-hidden="true"><i style="--h:28%;--bar-order:0"></i><i style="--h:43%;--bar-order:1"></i><i style="--h:36%;--bar-order:2"></i><i style="--h:57%;--bar-order:3"></i><i style="--h:49%;--bar-order:4"></i><i style="--h:72%;--bar-order:5"></i><i style="--h:65%;--bar-order:6"></i><i style="--h:82%;--bar-order:7"></i><i style="--h:73%;--bar-order:8"></i><i style="--h:100%;--bar-order:9"></i></div>
-        <div class="ledger-labels"><small>Mədaxil<br>1.600,00 ₼</small><small>Məxaric<br>1.120,00 ₼</small></div>
+  </header>
+  <dialog id="menuDialog" class="menu-dialog" aria-label="Əsas menyu">
+    <div class="menu-head"><a class="brand" href="#giris" aria-label="Leylimon — ana səhifə"><img class="brand-mark" src="assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a><button type="button" id="menuClose" class="menu-trigger">Bağla <i aria-hidden="true"></i></button></div>
+    <div class="menu-content">
+      <nav id="landingNav" aria-label="Tanıtım menyusu">
+        <a href="#imkanlar"><span>İmkanlar</span><i class="arrow" aria-hidden="true"></i></a>
+        <a href="#sinaq"><span>Kalkulyator</span><i class="arrow" aria-hidden="true"></i></a>
+        <a href="#mexfilik"><span>Məxfilik</span><i class="arrow" aria-hidden="true"></i></a>
+        <a href="#suallar"><span>Suallar</span><i class="arrow" aria-hidden="true"></i></a>
+      </nav>
+      <figure class="menu-photo"><img src="assets/street.webp" width="820" height="1026" alt="" loading="lazy" decoding="async"></figure>
+    </div>
+  </dialog>
+  <main class="landing-main">
+    <section class="hero" id="basla" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <picture><source media="(max-width: 600px)" srcset="assets/city-mobile.webp"><img id="hero-photo" src="assets/city.webp" width="1850" height="1234" alt="" fetchpriority="high" decoding="async"></picture>
+        <canvas id="hero-fx" aria-hidden="true"></canvas>
       </div>
-      </figure>
-    </div>
-  </div>
-  <div class="landing-wrap hero-bottom"><a href="#imkanlar">İmkanlara bax <span aria-hidden="true">↓</span></a></div>
-</section>
-<section id="problem"><div class="landing-wrap land-split"><div><p class="eyebrow">Tanış vəziyyət</p><h2>Ay bitir, xərclər qarışıq qalır.</h2></div><p>Kiçik gündəlik ödənişlər toplandıqda pulun hara getdiyini xatırlamaq çətinləşir. Sadə qeydlər mənzərəni aydınlaşdıra bilər.</p></div></section>
-<section id="hell"><div class="landing-wrap land-split"><div><p class="eyebrow">Sadə həll</p><h2>Hər şey bir icmalda.</h2><p>Leylimon qeydlərinizi toplayır, ayın mədaxilini və məxaricini hesablayır, xərcləri kateqoriyalar üzrə göstərir.</p></div><div class="mock-card sample-total"><p class="note">Nümunə · aylıq icmal</p><span>Ümumi qalıq</span><strong class="sample-balance">480,00 ₼</strong><div class="mock-line"><span>Mədaxil</span><strong class="green">1.600,00 ₼</strong></div><div class="mock-line"><span>Məxaric</span><strong class="red">1.120,00 ₼</strong></div></div></div></section>
-<section id="imkanlar"><div class="landing-wrap"><p class="eyebrow">İmkanlar</p><h2>Gündəlik istifadə üçün əsas alətlər.</h2><div class="land-cards"><article class="land-card feature-card"><span class="symbol" aria-hidden="true">＋</span><h3><a href="#operation-list" data-open-target>Əməliyyatları qeyd edin <span aria-hidden="true"></span></a></h3><p>Məbləği, tarixi, kateqoriyanı və istəsəniz qeydi əlavə edin.</p></article><article class="land-card feature-card"><span class="symbol" aria-hidden="true">▤</span><h3><a href="#overview" data-open-target>Aylıq icmala baxın <span aria-hidden="true"></span></a></h3><p>Gəliri, xərci, fərqi və ümumi qalığı izləyin.</p></article><article class="land-card feature-card"><span class="symbol" aria-hidden="true">◷</span><h3><a href="#budget-panel" data-open-target>Limitlər qoyun <span aria-hidden="true"></span></a></h3><p>Kateqoriya üzrə aylıq büdcənizi izləyin.</p></article></div></div></section>
-<section id="nece"><div class="landing-wrap"><p class="eyebrow">Necə işləyir</p><h2>Üç sadə addım.</h2><div class="land-cards"><article class="land-card"><h3>1. Əlavə edin</h3><p>Mədaxil və ya məxarici daxil edin.</p></article><article class="land-card"><h3>2. Qruplaşdırın</h3><p>Uyğun kateqoriyanı seçin və lazım olsa qeyd yazın.</p></article><article class="land-card"><h3>3. İzləyin</h3><p>İcmalda qalığa və xərclərin bölgüsünə baxın.</p></article></div></div></section>
-<section id="icmal-numune"><div class="landing-wrap land-split"><div><p class="eyebrow">İcmal ekranı</p><h2>Əsas rəqəmlər göz önündə.</h2><p>Seçilən ayın göstəriciləri və bütün əməliyyatlar üzrə qalıq eyni ekranda görünür.</p></div><div class="mock-card"><p class="note">Nümunə · aylıq icmal</p><div class="mock-line"><span>Ümumi qalıq</span><strong>480,00 ₼</strong></div><div class="mock-line"><span>Ayın fərqi</span><strong class="green">+480,00 ₼</strong></div></div></div></section>
-<section id="sinaq"><div class="landing-wrap land-split"><div><p class="eyebrow">Sürətli sınaq</p><h2>Kiçik bir hesablamanı yoxlayın.</h2><p>Buradakı rəqəmlər yalnız nümunə üçündür və əməliyyatlarınıza yazılmır. Başlanğıc məbləğ 0 qəbul edilir.</p></div><div class="mock-card"><div class="demo-form"><label>Mədaxil (₼)<input id="demoIncome" inputmode="decimal" placeholder="Məbləğ daxil edin"></label><label>Məxaric (₼)<input id="demoExpense" inputmode="decimal" placeholder="Məbləğ daxil edin"></label><div class="demo-result" id="demoResult" aria-live="polite">Qalıq: —</div><div class="demo-error" id="demoError" role="alert"></div></div></div></div></section>
-<section id="kateqoriyalar"><div class="landing-wrap"><p class="eyebrow">Kateqoriyalar</p><h2>Xərcləri öz qaydanızla qruplaşdırın.</h2><p class="lead">Ərzaq, kirayə, kommunal, nəqliyyat və digər hazır kateqoriyalardan istifadə edin. Lazım olduqda yenisini əlavə edin, adını dəyişin və ya silin.</p></div></section>
-<section id="budce"><div class="landing-wrap land-split"><div><p class="eyebrow">Büdcə limiti</p><h2>Özünüzə aylıq hədd seçin.</h2><p>Xərc limitin 80%-nə çatanda xəbərdarlıq, limiti keçəndə isə aydın işarə görünür.</p></div><div class="mock-card"><p class="note">Nümunə · ərzaq</p><div class="mock-line"><span>420,00 ₼ / 500,00 ₼</span><strong>84%</strong></div><div class="bar" aria-hidden="true"><i style="width:84%"></i></div><p class="badge">Limitin 80%-nə çatıb</p></div></div></section>
-<section id="hesabat"><div class="landing-wrap land-split"><div><p class="eyebrow">Aylıq hesabat</p><h2>Xərclərin bölgüsünü görün.</h2><p>Kateqoriyalar məbləğ və ümumi xərcdəki faizlə, ən böyükdən kiçiyə sıralanır. Əvvəlki ayın rəqəmləri də göstərilir.</p></div><div class="mock-card"><p class="note">Nümunə · xərc bölgüsü</p><div class="mock-line"><span>Ərzaq</span><strong>420,00 ₼ · 37,5%</strong></div><div class="bar" aria-hidden="true"><i style="width:37.5%"></i></div><div class="mock-line"><span>Nəqliyyat</span><strong>180,00 ₼ · 16,1%</strong></div><div class="bar" aria-hidden="true"><i style="width:16.1%"></i></div></div></div></section>
-<section id="faydalar"><div class="landing-wrap"><p class="eyebrow">Faydalar</p><h2>Pul qərarları üçün daha aydın mənzərə.</h2><div class="land-cards"><article class="land-card"><h3>Görünürlük</h3><p>Gəlir və xərcləri bir yerdə görün.</p></article><article class="land-card"><h3>Nəzarət</h3><p>Öz limitlərinizə yaxınlaşdığınızı izləyin.</p></article><article class="land-card"><h3>Çeviklik</h3><p>Qeydləri dəyişin, silin və axtarın.</p></article></div></div></section>
-<section id="kimler"><div class="landing-wrap"><p class="eyebrow">Kimlər üçündür</p><h2>Gündəlik pulunu izləmək istəyən hər kəs üçün.</h2><p>Tələbələr, işləyənlər və ev büdcəsini şəxsi qeydlərlə izləyənlər sadə bir başlanğıc kimi istifadə edə bilərlər.</p></div></section>
-<section id="muqayise"><div class="landing-wrap"><p class="eyebrow">Dürüst müqayisə</p><h2>Sizə uyğun üsulu seçin.</h2><div class="comparison" tabindex="0" aria-label="Müqayisə cədvəli"><table><thead><tr><th>Üsul</th><th>Üstünlük</th><th>Nəzərə alın</th></tr></thead><tbody><tr><th>Leylimon</th><td>Hazır icmal və limitlər</td><td>Məlumat bu brauzerdə qalır; ehtiyat nüsxə lazımdır.</td></tr><tr><th>Dəftər</th><td>Elektron cihaz tələb etmir</td><td>Cəmləri və müqayisələri əl ilə aparmaq lazımdır.</td></tr><tr><th>Excel</th><td>Çevik cədvəl və hesablamalar</td><td>Qurmaq və istifadə etmək müəyyən bacarıq tələb edə bilər.</td></tr></tbody></table></div></div></section>
-<section id="mexfilik"><div class="landing-wrap"><p class="eyebrow">Məxfilik</p><h2>Məlumat bu brauzerdə saxlanır.</h2><p>Əməliyyatlar localStorage-də, istifadə etdiyiniz cihaz və brauzerdə qalır. Hesab açmaq və serverə məlumat göndərmək lazım deyil. Brauzer məlumatları təmizlənsə, qeydlər itə bilər.</p></div></section>
-<section id="telefon"><div class="landing-wrap"><p class="eyebrow">Telefon üçün</p><h2>Gündəlik qeydlər əlinizin altında.</h2><p>Telefon ekranında aşağı menyudan icmala, əməliyyatlara, büdcəyə və ayarlara keçin. Yeni əməliyyat üçün + düyməsinə toxunun.</p></div></section>
-<section id="meslehet"><div class="landing-wrap"><p class="eyebrow">Praktik məsləhətlər</p><h2>Kiçik vərdişlərlə başlayın.</h2><ul class="land-list"><li>Xərci etdiyiniz gün qeyd edin.</li><li>Ən çox xərc etdiyiniz kateqoriyaya baxın.</li><li>Özünüz üçün uyğun aylıq limit müəyyən edin və ayın sonunda yenidən nəzərdən keçirin.</li></ul></div></section>
-<section id="ehtiyat"><div class="landing-wrap"><p class="eyebrow">Ehtiyat nüsxə</p><h2>Qeydlərinizi qorumaq üçün nüsxə saxlayın.</h2><p>Ayarlardan JSON ehtiyat nüsxəsi yükləyib sonradan bərpa edə bilərsiniz. Əməliyyatları Excel-də açmaq üçün CSV kimi də ixrac etmək mümkündür.</p></div></section>
-<section id="suallar"><div class="landing-wrap"><p class="eyebrow">Tez-tez verilən suallar</p><h2>Suallar və cavablar.</h2><div class="faq-list"><details><summary>Saytdan istifadə üçün qeydiyyat lazımdır?</summary><p>Xeyr. Faylı brauzerdə açıb istifadə edə bilərsiniz.</p></details><details><summary>İnternet lazımdır?</summary><p>Xeyr, HTML faylı cihazınızda olduqda sayt internetsiz işləyir.</p></details><details><summary>Məlumat harada saxlanır?</summary><p>Qeydlər istifadə etdiyiniz brauzerin localStorage yaddaşında qalır.</p></details><details><summary>Başqa telefonda məlumatlarım görünəcək?</summary><p>Avtomatik görünmür. Ehtiyat nüsxəni köçürüb digər cihazda bərpa edə bilərsiniz.</p></details><details><summary>Kateqoriyaları dəyişə bilərəm?</summary><p>Bəli. Ayarlardan əlavə edə, adını dəyişə və silə bilərsiniz; silinən kateqoriyanın əməliyyatları “Digər”ə keçir.</p></details><details><summary>Limit keçiləndə nə baş verir?</summary><p>Büdcə bölməsində xəbərdarlıq göstərilir. Sayt ödənişləri dayandırmır.</p></details><details><summary>Qeydlərimi necə qoruyum?</summary><p>Ayarlardan müntəzəm ehtiyat nüsxə yükləyib təhlükəsiz yerdə saxlayın.</p></details></div></div></section>
-<section class="last-cta" id="davam"><div class="landing-wrap"><h2>Bu gündən daha aydın izləyin.</h2><p>İlk əməliyyatınızı əlavə etməklə başlayın.</p><button class="primary cta-button" data-open-app>İndi hesablamağa başla</button></div></section>
-<footer class="landing-footer"><div class="landing-wrap"><div><div class="brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="32" height="26" rx="7" fill="#176759"/><path d="M8 8V6a3 3 0 0 1 3-3h17" fill="none" stroke="#176759" stroke-width="3" stroke-linecap="round"/><path d="M27 17h10v10H27a5 5 0 0 1 0-10Z" fill="#a6dfcd"/><circle cx="29" cy="22" r="1.5" fill="#176759"/></svg></span><span class="logo-name">Leyli<span>mon</span></span></div><p>Qeydləriniz bu brauzerdə saxlanır.</p><p>Əlaqə: <a href="tel:+994702937301">+994 70 293 73 01</a></p><small>© <span id="footerYear"></span> Leylimon</small></div><nav aria-label="Alt menyu"><a href="#imkanlar">İmkanlar</a><a href="#mexfilik">Məxfilik</a><a href="#suallar">Suallar</a><a href="#giris">Yuxarı</a></nav></div></footer>
-</div><div id="calculator" hidden><header><div><div class="top"><div class="brand"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="8" width="32" height="26" rx="7" fill="#176759"/><path d="M8 8V6a3 3 0 0 1 3-3h17" fill="none" stroke="#176759" stroke-width="3" stroke-linecap="round"/><path d="M27 17h10v10H27a5 5 0 0 1 0-10Z" fill="#a6dfcd"/><circle cx="29" cy="22" r="1.5" fill="#176759"/></svg></span><span class="logo-name">Leyli<span>mon</span></span></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Rəng rejimini dəyiş">◐ Rejim</button></div><button id="showLanding" class="return-intro">Tanıtım səhifəsi</button><nav class="navigation" aria-label="Əsas menyu"><a href="#overview">İcmal</a><a href="#operation-list">Əməliyyatlar</a><a href="#budget-panel">Büdcə</a><a href="#settings">Ayarlar</a></nav><h1>Pulunuzun yolu aydın olsun.</h1><p>Mədaxil, xərclər və qalıq — hamısı bir yerdə.</p></div></header><main id="overview" tabindex="-1"><div class="finance-banner"><div><p>MALİYYƏ İCMALI</p><h1>Pulunuzu rahatlıqla izləyin</h1></div></div><div class="toolbar"><div class="month"><button id="prev" aria-label="Əvvəlki ay">‹</button><div class="month-field"><input type="month" id="month" aria-label="Ay seçin"><span id="monthLabel" aria-hidden="true"></span></div><button id="next" aria-label="Növbəti ay">›</button></div><button class="primary" id="add">+ Əməliyyat əlavə et</button></div><div class="cards" id="cards"></div><div class="grid"><section class="panel"><div class="section-head"><div><h2>Hara getdi?</h2><p class="sub">Seçilmiş ay üzrə kateqoriyalar</p></div></div><div id="breakdown"></div></section><section class="panel" id="budget-panel"><div class="section-head"><div><h2>Aylıq büdcə</h2><p class="sub">Limitlərinizi və xərclərinizi izləyin</p></div><svg class="budget-art" aria-hidden="true" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="49" cy="42" rx="32" ry="23" fill="var(--soft)"/><path d="M21 36l-9 2v13l10 2M31 62l-2 8h9l4-6m22-1 3 7h9l-3-12M70 25l5-10-15 5M38 19h20M80 39q12-5 9-13"/><circle cx="69" cy="38" r="2" fill="currentColor" stroke="none"/><path d="M43 26h15"/></svg></div><div id="budgets"></div></section></div><section class="panel list" id="operation-list"><div class="section-head"><div><h2>Son əməliyyatlar</h2><p class="sub">Bütün qeydləriniz bir yerdə</p></div><span id="count" class="muted"></span></div><div class="filters"><input type="month" id="filterMonth" aria-label="Ay üzrə filtr"><select id="filterType" aria-label="Növ üzrə filtr"><option value="">Bütün növlər</option><option value="expense">Məxaric</option><option value="income">Mədaxil</option></select><select id="filterCategory" aria-label="Kateqoriya üzrə filtr"></select><input id="search" placeholder="Qeyddə axtar..." aria-label="Qeyddə axtar"></div><div id="transactions"></div></section><details class="panel settings" id="settings"><summary>Parametrlər və məlumatlar</summary><div class="settings-content"><div><h3>Başlanğıc məbləğ</h3><label>Məbləğ (₼)<input id="opening" inputmode="decimal" placeholder="0,00"></label><button id="saveOpening" class="small" style="margin-top:10px">Yadda saxla</button><h3>Məlumatlar</h3><div class="row"><button id="backup" class="small">Ehtiyat nüsxə yüklə</button><button id="restore" class="small">Nüsxəni bərpa et</button><button id="csv" class="small">CSV ixrac et</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="notice">Məlumatlar yalnız bu brauzerdə saxlanır. Brauzer məlumatları təmizlənsə, onlar itə bilər. Ehtiyat nüsxə saxlayın.</p></div><div><h3>Kateqoriyalar</h3><label>Növ<select id="catType"><option value="expense">Məxaric</option><option value="income">Mədaxil</option></select></label><div class="row" style="margin-top:10px"><input id="catName" placeholder="Yeni kateqoriya" style="flex:1;min-width:120px"><button id="addCat" class="small">Əlavə et</button></div><div id="catList"></div></div><div><h3>Aylıq xərc limitləri</h3><p class="note">Limitlər seçilmiş aya aiddir. Boş və ya 0 limitin silinməsi deməkdir.</p><div id="limitSettings"></div><button id="saveLimits" class="small">Limitləri yadda saxla</button></div></div></details></main><button class="floating-add" id="quickAdd" aria-label="Yeni əməliyyat əlavə et">+</button><dialog id="dialog" aria-labelledby="formTitle"><form id="form" class="modal"><h2 id="formTitle">Yeni əməliyyat</h2><div class="formgrid"><label>Növ<select id="type"><option value="expense">Məxaric</option><option value="income">Mədaxil</option></select></label><label>Məbləğ (₼)<input id="amount" inputmode="decimal" placeholder="0,00" required></label><div class="wide"><label for="category">Kateqoriya</label><select id="category" hidden></select><div id="categoryButtons" class="cat-buttons" role="group" aria-label="Kateqoriya seçimi"></div></div><label>Tarix<input type="date" id="date" required></label><label class="wide">Qeyd <span class="muted">(istəyə bağlı)</span><input id="note" maxlength="300" placeholder="Məsələn, həftəlik alış-veriş"></label></div><p id="error" class="error" role="alert"></p><div class="row"><button type="button" id="cancel">Ləğv et</button><button class="primary" type="submit">Yadda saxla</button></div></form></dialog></div><script>
-'use strict';
-const KEY='hesabim-v1', $=id=>document.getElementById(id), defaults={expense:['Ərzaq','Kirayə','Kommunal','Nəqliyyat','İnternet və telefon','Sağlamlıq','Təhsil','Geyim','Əyləncə','Borc ödənişi','Digər'],income:['Maaş','Əlavə qazanc','Hədiyyə','Digər']};
-const fresh=()=>({version:1,opening:0,categories:JSON.parse(JSON.stringify(defaults)),transactions:[],limits:{}}); let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>new Intl.NumberFormat('az-AZ',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100)+' ₼';
-function parseMoney(s,allowZero=false){s=String(s).trim().replace(',','.');if(!/^\d+(?:\.\d{1,2})?$/.test(s))return null;let [a,b='']=s.split('.');let n=Number(a)*100+Number((b+'00').slice(0,2));return Number.isSafeInteger(n)&&(allowZero?n>=0:n>0)?n:null}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
-const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function shift(m,n){let [y,x]=(m||today().slice(0,7)).split('-').map(Number),d=new Date(0);d.setFullYear(y,x-1+n,1);return String(d.getFullYear()).padStart(4,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')}
-const monthControl = $('month');
-const monthNames = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avqust', 'sentyabr', 'oktyabr', 'noyabr', 'dekabr'];
-function updateMonthLabel() {
-  if (monthControl.type !== 'month') return;
-  const [year, month] = monthControl.value.split('-');
-  const label = monthNames[Number(month) - 1] + ' ' + year;
-  $('monthLabel').textContent = label;
-  monthControl.setAttribute('aria-label', 'Ay seçin — ' + label);
-  monthControl.parentElement.classList.add('is-localized');
-}
-monthControl.addEventListener('click', event => {
-  if (event.detail && monthControl.type === 'month' && typeof monthControl.showPicker === 'function') {
-    try { monthControl.showPicker(); } catch { /* The browser still exposes its native control. */ }
-  }
-});
-monthControl.value=today().slice(0,7); let editing=null;
-function options(select,items,initial){select.innerHTML=items.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('');if(initial!==undefined&&items.some(x=>x[0]===initial))select.value=initial}
+      <div class="hero-content">
+        <p class="micro hero-kicker">Şəxsi maliyyə</p>
+        <h1 id="hero-title" tabindex="-1" aria-label="Hər manatın hekayəsini bilin."><span class="headline-line">Hər manatın</span> <span class="headline-line">hekayəsini bilin.</span></h1>
+      </div>
+      <div class="hero-dock">
+        <button class="action hero-primary" type="button" data-open-app data-magnetic>Kalkulyatoru aç <i class="arrow" aria-hidden="true"></i></button>
+        <a class="explore" href="#imkanlar">İmkanlara bax <i aria-hidden="true">↓</i></a>
+      </div>
+    </section>
 
-const walletArt='<svg class="illustration" viewBox="0 0 120 95" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="47" r="42" fill="var(--soft)" stroke="none"/><path d="M27 37V27a7 7 0 0 1 7-7h53M27 38a7 7 0 0 1 7-7h53a7 7 0 0 1 7 7v32a7 7 0 0 1-7 7H34a7 7 0 0 1-7-7z"/><path d="M78 45h18v18H78a9 9 0 0 1 0-18z" fill="var(--soft)"/><circle cx="81" cy="54" r="2" fill="currentColor" stroke="none"/><circle cx="63" cy="21" r="9" fill="var(--surface)"/><path d="M63 17v8m-3-6h5m-5 4h5"/></svg>';
-const iconPaths={'Ərzaq':'<path d="M3 4h2l2 10h10l2-7H6M8 19h.01M16 19h.01"/>','Kirayə':'<path d="M3 10l9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/>','Kommunal':'<path d="M9 18h6m-5 3h4M8 14a7 7 0 1 1 8 0c-1 .8-1.5 1.4-1.5 2h-5c0-.6-.5-1.2-1.5-2z"/>','Nəqliyyat':'<rect x="4" y="4" width="16" height="14" rx="3"/><path d="M4 12h16M7 18v2m10-2v2M7 15h.01M17 15h.01"/>','İnternet və telefon':'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 18h4"/>','Sağlamlıq':'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>','Təhsil':'<path d="M3 5c4-2 7-1 9 1v14c-2-2-5-3-9-1zM21 5c-4-2-7-1-9 1v14c2-2 5-3 9-1z"/>','Geyim':'<path d="M8 4l4 2 4-2 5 4-3 4-2-1v9H8v-9l-2 1-3-4z"/>','Əyləncə':'<path d="M9 18V5l10-2v13M9 18c0 2-4 3-5 1s1-3 5-3m10 0c0 2-4 3-5 1s1-3 5-3"/>','Borc ödənişi':'<path d="M3 8h16m-4-4 4 4-4 4M21 16H5m4-4-4 4 4 4"/>','Digər':'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>','Maaş':'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>','Əlavə qazanc':'<path d="M4 18h16M5 15l4-4 3 2 6-7m-4 0h4v4"/>','Hədiyyə':'<rect x="3" y="10" width="18" height="10" rx="1"/><path d="M2 7h20v3H2zm10 0v13M12 7C5 7 6 2 9 3c2 .5 3 4 3 4zm0 0c7 0 6-5 3-4-2 .5-3 4-3 4z"/>'};
-function categoryIcon(name){return '<svg class="cat-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(Object.hasOwn(iconPaths,name)?iconPaths[name]:iconPaths['Digər'])+'</svg>'}
-let lastAmounts=null,lastBarMonth=null;const warned=new Set();const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function animateAmounts(values){let nodes=$('cards').querySelectorAll('strong');let before=lastAmounts;lastAmounts=values.slice();if(!before||reduceMotion())return;nodes.forEach((node,i)=>{let from=before[i],to=values[i];if(from===to)return;let start=performance.now(),sign=i===1?'+':i===2?'−':null;function step(now){if(!node.isConnected)return;let f=Math.min(1,(now-start)/450),v=Math.round(from+(to-from)*(1-(1-f)*(1-f)));node.textContent=sign?sign+money(Math.abs(v)):(i===3?(v>0?'+':v<0?'−':'')+money(Math.abs(v)):money(v));if(f<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
-function showFeedback(type){document.querySelector('.feedback')?.remove();let el=document.createElement('div');el.className='feedback';el.setAttribute('role','status');el.innerHTML=type==='income'?'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="17" width="30" height="18" rx="5"/><path d="M26 24h9v6h-9a3 3 0 0 1 0-6z"/><g class="coin"><circle cx="20" cy="10" r="6" fill="var(--surface)"/><path d="M20 6v8"/></g></svg><span>Mədaxil əlavə edildi</span>':'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="15"/><path class="check" d="m12 20 5 5 11-12"/></svg><span>Məxaric əlavə edildi</span>';document.body.appendChild(el);setTimeout(()=>el.remove(),1800)}
+    <section id="imkanlar" class="folio wrap">
+      <header class="chapter-heading"><p class="micro">İmkanlar</p><h2>Pulunuzun izi.</h2></header>
+      <div class="photo-grid">
+        <article class="photo-story story-wide reveal">
+          <figure><img src="assets/payment.webp" width="1150" height="767" alt="Mağazada telefonla ödəniş edən alıcı" loading="lazy" decoding="async"></figure>
+          <a href="#operation-list" data-open-target><h3>Gəlir və xərclər</h3><i class="arrow" aria-hidden="true"></i></a>
+        </article>
+        <article class="photo-story story-tall reveal" id="hell">
+          <figure><img src="assets/street.webp" width="820" height="1026" alt="Axşam işıqları arasında şəhər prospekti" loading="lazy" decoding="async"></figure>
+          <a href="#overview" data-open-target><h3>Aylıq icmal</h3><i class="arrow" aria-hidden="true"></i></a>
+        </article>
+      </div>
+      <article class="budget-story reveal" id="budce">
+        <figure><img src="assets/planning.webp" width="1050" height="701" alt="Masa arxasında planlarını kağıza yazan şəxs" loading="lazy" decoding="async"></figure>
+        <div><p class="micro">Aylıq büdcə</p><h3>Həddi özünüz seçin.</h3><div class="budget-example" aria-label="Nümunə büdcə: 500 manatdan 420 manat xərclənib"><span>420 <small>/ 500 ₼</small></span><progress value="420" max="500" aria-label="Nümunə xərc limiti">84%</progress></div><a href="#budget-panel" data-open-target class="text-action">Büdcəyə keç <i class="arrow" aria-hidden="true"></i></a></div>
+      </article>
+    </section>
 
-function render(){if(!$('month').value)$('month').value=today().slice(0,7);updateMonthLabel();let month=$('month').value, tx=data.transactions.filter(t=>t.date.slice(0,7)===month), prev=data.transactions.filter(t=>t.date.slice(0,7)===shift(month,-1));let sum=(arr,type)=>arr.filter(t=>t.type===type).reduce((a,t)=>a+t.amount,0);let inc=sum(tx,'income'),exp=sum(tx,'expense'),oldInc=sum(prev,'income'),oldExp=sum(prev,'expense'),balance=data.opening+sum(data.transactions,'income')-sum(data.transactions,'expense');let diff=(n)=> (n>0?'+':n<0?'−':'')+money(Math.abs(n));
-$('cards').innerHTML=[["Ümumi qalıq",money(balance),balance<0?'red':'','Bütün əməliyyatlar üzrə'],["Mədaxil",'+'+money(inc),'green','Keçən ay: '+money(oldInc)],["Məxaric",'−'+money(exp),'red','Keçən ay: '+money(oldExp)],["Ayın fərqi",diff(inc-exp),inc-exp<0?'red':'green','Keçən ay: '+diff(oldInc-oldExp)]].map(x=>`<div class="card"><small>${x[0]}</small><strong class="${x[2]}">${x[1]}</strong><small>${x[3]}</small></div>`).join('');
-let groups=Object.create(null);tx.filter(t=>t.type==='expense').forEach(t=>groups[t.category]=(groups[t.category]||0)+t.amount);let entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);$('breakdown').innerHTML=entries.length?entries.map(([name,n])=>`<div class="category"><div class="row"><strong>${categoryIcon(name)} ${esc(name)}</strong><span>${money(n)} · ${(n/exp*100).toLocaleString('az-AZ',{maximumFractionDigits:1})}%</span></div><div class="bar ${lastBarMonth!==month?'animate':''}"><i style="width:${n/exp*100}%"></i></div></div>`).join(''):'<div class="empty">'+walletArt+'<strong>İlk əməliyyatını əlavə et</strong><br><span class="note">Bu ay üçün xərc əlavə etmək üçün + düyməsinə toxun.</span></div>';
-let limits=Object.assign(Object.create(null), data.limits[month]);let budgetEntries=Object.entries(limits).filter(([k,v])=>v>0&&data.categories.expense.includes(k));$('budgets').innerHTML=budgetEntries.length?budgetEntries.map(([name,limit])=>{let n=groups[name]||0,p=n/limit*100;return `<div class="category"><div class="row"><strong>${esc(name)}</strong><span>${money(n)} / ${money(limit)}</span></div><div class="bar"><i style="width:${Math.min(p,100)}%;background:${p>100?'#bd3e4a':p>=80?'#d59a2e':'#2c9272'}"></i></div><div class="${p>100?'badge over':p>=80?'badge':'note'}">${p>100?'<span class="warn-icon '+(!warned.has(month+'|'+name)?'shake':'')+'" aria-hidden="true">⚠</span> Limit keçilib':p>=80?'Limitin 80%-nə çatıb':Math.round(p)+'% istifadə olunub'}</div></div>`}).join(''):'<div class="empty">Bu ay üçün limit qoyulmayıb.<br><span class="note">Parametrlərdən limit əlavə edin.</span></div>';
-lastBarMonth=month;budgetEntries.forEach(([name,limit])=>{let key=month+'|'+name;if((groups[name]||0)>limit)warned.add(key);else warned.delete(key)});animateAmounts([balance,inc,exp,inc-exp]);
-let typ=$('filterType').value,cat=$('filterCategory').value;let names=typ?data.categories[typ]:[...new Set([...data.categories.expense,...data.categories.income])];options($('filterCategory'),[['','Bütün kateqoriyalar'],...names.map(x=>[x,x])],cat);let filtered=data.transactions.filter(t=>(!$('filterMonth').value||t.date.slice(0,7)===$('filterMonth').value)&&(!typ||t.type===typ)&&(!$('filterCategory').value||t.category===$('filterCategory').value)&&t.note.toLocaleLowerCase('az').includes($('search').value.toLocaleLowerCase('az'))).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));$('count').textContent=filtered.length+' əməliyyat';$('transactions').innerHTML=filtered.length?filtered.map(t=>`<div class="transaction"><div><strong>${esc(t.category)}</strong><small>${esc(t.date.split('-').reverse().join('.'))}${t.note?' · '+esc(t.note):''}</small></div><span class="amount ${t.type==='income'?'green':'red'}">${t.type==='income'?'+':'−'}${money(t.amount)}</span><div class="actions"><button class="small" data-edit="${esc(t.id)}">Dəyiş</button><button class="small danger" data-delete="${esc(t.id)}">Sil</button></div></div>`).join(''):'<div class="empty">'+(!data.transactions.length?walletArt+'<strong>İlk əməliyyatını əlavə et</strong><br>':'Əməliyyat tapılmadı.<br>')+'<span class="note">+ düyməsi ilə qeyd əlavə edin və ya filtrləri dəyişin.</span></div>';
-let ct=$('catType').value;$('catList').innerHTML=data.categories[ct].map(c=>`<div class="catrow"><span>${esc(c)}</span>${c==='Digər'?'<small class="muted">əsas</small>':`<button class="small" data-rename="${esc(c)}">Dəyiş</button><button class="small danger" data-catdelete="${esc(c)}">Sil</button>`}</div>`).join('');$('limitSettings').innerHTML=data.categories.expense.map(c=>`<label class="limitrow"><span class="row"><span>${esc(c)}</span><input inputmode="decimal" data-limit="${esc(c)}" value="${limits[c]?String(limits[c]/100).replace('.',','):''}" placeholder="₼"></span></label>`).join('');$('opening').value=String(data.opening/100).replace('.',',');}
-function paintCategories(){let chosen=$('category').value;$('categoryButtons').innerHTML=data.categories[$('type').value].map(c=>`<button type="button" data-category="${esc(c)}" aria-pressed="${c===chosen}">${categoryIcon(c)} ${esc(c)}</button>`).join('')}function categoryOptions(){options($('category'),data.categories[$('type').value].map(x=>[x,x]));if(!$('category').value)$('category').value=data.categories[$('type').value][0];paintCategories()}$('categoryButtons').onclick=e=>{let b=e.target.closest('[data-category]');if(b){$('category').value=b.dataset.category;paintCategories()}};function openForm(t){editing=t?.id||null;$('formTitle').textContent=t?'Əməliyyatı dəyiş':'Yeni əməliyyat';$('type').value=t?.type||'expense';categoryOptions();if(t){$('category').value=t.category;paintCategories()};$('amount').value=t?String(t.amount/100).replace('.',','):'';$('date').value=t?.date||today();$('note').value=t?.note||'';$('error').textContent='';$('dialog').showModal();$('amount').focus()}
-$('add').onclick=()=>openForm();$('quickAdd').onclick=()=>openForm();$('cancel').onclick=()=>$('dialog').close();$('type').onchange=categoryOptions;$('form').onsubmit=e=>{e.preventDefault();let amount=parseMoney($('amount').value);if(amount===null){$('error').textContent='Müsbət məbləğ daxil edin (ən çox 2 onluq rəqəm).';return}let t={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2),type:$('type').value,amount,category:$('category').value,date:$('date').value,note:$('note').value.trim()};let isNew=!editing;if(editing)data.transactions[data.transactions.findIndex(x=>x.id===editing)]=t;else data.transactions.push(t);save();$('dialog').close();render();if(isNew)showFeedback(t.type)};
-$('prev').onclick=()=>{$('month').value=shift($('month').value,-1);render()};$('next').onclick=()=>{$('month').value=shift($('month').value,1);render()};['month','filterMonth','filterType','filterCategory','search','catType'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
-$('transactions').onclick=e=>{let id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;let t=data.transactions.find(x=>x.id===id);if(e.target.dataset.edit)openForm(t);else if(confirm('Bu əməliyyatı silmək istədiyinizə əminsiniz?')){data.transactions=data.transactions.filter(x=>x.id!==id);save();render()}};
-$('saveOpening').onclick=()=>{let n=parseMoney($('opening').value,true);if(n===null)return alert('Düzgün, mənfi olmayan başlanğıc məbləğ daxil edin.');data.opening=n;save();render()};$('addCat').onclick=()=>{let n=$('catName').value.trim(),type=$('catType').value;if(!n)return alert('Kateqoriya adı daxil edin.');if(data.categories[type].some(x=>x.toLocaleLowerCase('az')===n.toLocaleLowerCase('az')))return alert('Bu kateqoriya artıq mövcuddur.');data.categories[type].push(n);$('catName').value='';save();render()};
-$('catList').onclick=e=>{let old=e.target.dataset.rename||e.target.dataset.catdelete;if(!old)return;let type=$('catType').value;if(e.target.dataset.rename){let n=prompt('Yeni kateqoriya adı:',old);if(n===null)return;n=n.trim();if(n===old)return;if(!n||data.categories[type].some(x=>x!==old&&x.toLocaleLowerCase('az')===n.toLocaleLowerCase('az')))return alert('Fərqli və boş olmayan ad daxil edin.');data.categories[type][data.categories[type].indexOf(old)]=n;data.transactions.forEach(t=>{if(t.type===type&&t.category===old)t.category=n});if(type==='expense')Object.values(data.limits).forEach(l=>{if(Object.hasOwn(l,old)){Object.defineProperty(l,n,{value:l[old],enumerable:true,writable:true,configurable:true});delete l[old]}})}else{if(!confirm('Kateqoriya silinsin? Əməliyyatları “Digər” kateqoriyasına köçürüləcək.'))return;data.categories[type]=data.categories[type].filter(x=>x!==old);data.transactions.forEach(t=>{if(t.type===type&&t.category===old)t.category='Digər'});if(type==='expense')Object.values(data.limits).forEach(l=>delete l[old])}save();render()};
-$('saveLimits').onclick=()=>{let l=Object.create(null);for(const el of document.querySelectorAll('[data-limit]')){if(!el.value.trim())continue;let n=parseMoney(el.value,true);if(n===null)return alert('Limitlər üçün düzgün, mənfi olmayan məbləğ daxil edin.');if(n)l[el.dataset.limit]=n}data.limits[$('month').value]=l;save();render();alert('Limitlər yadda saxlanıldı.')};
-function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('backup').onclick=()=>download('hesabim-ehtiyat.json',JSON.stringify(data,null,2),'application/json');$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());let valid=x&&x.version===1&&Number.isSafeInteger(x.opening)&&x.opening>=0&&['income','expense'].every(k=>Array.isArray(x.categories?.[k])&&x.categories[k].includes('Digər')&&x.categories[k].every(c=>typeof c==='string'&&c.length>0)&&new Set(x.categories[k]).size===x.categories[k].length)&&Array.isArray(x.transactions)&&x.transactions.every(t=>typeof t.id==='string'&&['income','expense'].includes(t.type)&&Number.isSafeInteger(t.amount)&&t.amount>0&&x.categories[t.type].includes(t.category)&&/^\d{4}-\d{2}-\d{2}$/.test(t.date)&&typeof t.note==='string')&&x.limits&&typeof x.limits==='object'&&Object.values(x.limits).every(l=>l&&typeof l==='object'&&Object.values(l).every(v=>Number.isSafeInteger(v)&&v>0));if(!valid)throw Error();if(confirm('Cari məlumatlar ehtiyat nüsxədəki məlumatlarla əvəz edilsin?')){data=x;save();render();alert('Məlumatlar bərpa edildi.')}}catch{alert('Ehtiyat nüsxə düzgün deyil və ya oxunmadı.')}e.target.value=''};
-const themeKey = 'leylimon-theme';
-const landingTheme = $('landingTheme');
-const themeToggle = $('themeToggle');
-let selectedTheme = 'light';
-try {
-  if (localStorage.getItem(themeKey) === 'dark') selectedTheme = 'dark';
-} catch {}
-function applyTheme() {
-  const dark = selectedTheme === 'dark';
-  document.documentElement.dataset.theme = selectedTheme;
-  landingTheme.querySelector('.theme-label').textContent = dark ? 'Açıq rejim' : 'Tünd rejim';
-  themeToggle.textContent = dark ? '☀ Açıq rejim' : '☾ Tünd rejim';
-  landingTheme.setAttribute('aria-pressed', String(dark));
-  themeToggle.setAttribute('aria-pressed', String(dark));
-}
-function toggleTheme() {
-  selectedTheme = selectedTheme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem(themeKey, selectedTheme); } catch {}
-  applyTheme();
-}
-landingTheme.onclick = themeToggle.onclick = toggleTheme;
-applyTheme();
-document.querySelector('a[href="#settings"]').addEventListener('click', () => { $('settings').open = true; });
+    <section class="daily reveal" id="nece" aria-label="Gündəlik xərclər">
+      <figure><img src="assets/cafe.webp" width="830" height="549" alt="Şəhər kafesinin işıqlı interyeri" loading="lazy" decoding="async"></figure>
+      <div><p class="micro">Necə işləyir</p><h2>Qeyd et.<br>Qruplaşdır.<br>İzlə.</h2></div>
+      <figure><img src="assets/bike.webp" width="930" height="620" alt="Şəhərdə gündəlik gediş üçün velosiped" loading="lazy" decoding="async"></figure>
+    </section>
 
-function setScreen(app, moveFocus = false, target = null) {
-  $('landing').hidden = app;
-  $('calculator').hidden = !app;
-  $('menuTrigger').setAttribute('aria-expanded', 'false');
-  $('landingNav').classList.remove('open');
-  if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-  else window.scrollTo({ top: 0, behavior: 'instant' });
-  if (moveFocus) {
-    const focusTarget = target || $(app ? 'overview' : 'hero-title');
-    focusTarget.setAttribute('tabindex', '-1');
-    focusTarget.focus({ preventScroll: true });
-    window.dispatchEvent(new CustomEvent('leylimon:screen', { detail: { target: app ? target : null } }));
-  }
-}
+    <section class="calculator-demo wrap reveal" id="sinaq">
+      <div><p class="micro">Sürətli sınaq</p><h2>Qalığı hesablayın.</h2></div>
+      <div class="demo-sheet">
+        <div class="demo-form"><label for="demoIncome">Mədaxil (₼)</label><input id="demoIncome" inputmode="decimal" placeholder="0,00"><label for="demoExpense">Məxaric (₼)</label><input id="demoExpense" inputmode="decimal" placeholder="0,00"></div>
+        <div class="demo-result" id="demoResult" aria-live="polite">Qalıq: —</div>
+        <p class="error demo-error" id="demoError" role="alert"></p>
+        <p class="demo-note">Sınaq rəqəmləri saxlanmır.</p>
+      </div>
+    </section>
 
-document.querySelectorAll('[data-open-target]').forEach(link => {
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    setScreen(true, true, $(link.hash.slice(1)));
-  });
-});
-document.querySelectorAll('[data-open-app]').forEach(b=>b.addEventListener('click',()=>setScreen(true,true)));$('showLanding').onclick=()=>setScreen(false,true);$('menuTrigger').onclick=()=>{let open=$('landingNav').classList.toggle('open');$('menuTrigger').setAttribute('aria-expanded',String(open))};$('landingNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('landingNav').classList.remove('open');$('menuTrigger').setAttribute('aria-expanded','false')}));$('footerYear').textContent=new Date().getFullYear();
-function updateDemo(){let a=$('demoIncome').value.trim(),b=$('demoExpense').value.trim();if(!a&&!b){$('demoError').textContent='';$('demoResult').textContent='Qalıq: —';return}let income=a?parseMoney(a,true):0,expense=b?parseMoney(b,true):0;if(income===null||expense===null){$('demoError').textContent='Mənfi olmayan məbləğ daxil edin (ən çox iki onluq rəqəm).';$('demoResult').textContent='Qalıq: —';return}$('demoError').textContent='';$('demoResult').textContent='Qalıq: '+money(income-expense)}$('demoIncome').addEventListener('input',updateDemo);$('demoExpense').addEventListener('input',updateDemo);
-$('csv').onclick=()=>{let quote=v=>'"'+String(v).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';let rows=[['Tarix','Növ','Kateqoriya','Məbləğ (AZN)','Qeyd'],...data.transactions.map(t=>[t.date,t.type==='income'?'Mədaxil':'Məxaric',t.category,(t.amount/100).toFixed(2).replace('.',','),t.note])];download('emeliyyatlar.csv','\ufeff'+rows.map(r=>r.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8')};render();
+    <section class="practical wrap reveal" id="suallar">
+      <div id="mexfilik"><p class="micro">Məxfilik</p><h2>Məlumat sizdə qalır.</h2><p>Qeydlər bu brauzerdə saxlanır. Ayarlardan ehtiyat nüsxə yükləyə bilərsiniz.</p></div>
+      <div class="faq-list">
+        <details><summary>Qeydiyyat tələb olunur?</summary><p>Leylimon qeydiyyatsız işləyir.</p></details>
+        <details><summary>Kateqoriyaları dəyişə bilərəm?</summary><p>Kateqoriyaları və limitləri ayarlarda dəyişə bilərsiniz.</p></details>
+        <details><summary>Qeydləri necə köçürüm?</summary><p>JSON nüsxəsini digər brauzerdə bərpa edin. Cədvəl üçün CSV ixracından istifadə edin.</p></details>
+      </div>
+    </section>
 
-
-function showLinkedSection(initial = false) {
-  const target = $(location.hash.slice(1));
-  if (!target) return false;
-  if ($('landing').contains(target)) {
-    if (initial || $('landing').hidden) setScreen(false, !initial, target);
-    return true;
-  }
-  if ($('calculator').contains(target)) {
-    if (target.id === 'settings') target.open = true;
-    if (initial || $('calculator').hidden) setScreen(true, !initial, target);
-    return true;
-  }
-  return false;
-}
-if (!showLinkedSection(true)) setScreen(Array.isArray(data.transactions) && data.transactions.length > 0);
-window.addEventListener('hashchange', () => showLinkedSection());
-
-(() => {
-  const landing = document.getElementById('landing');
-  const calculator = document.getElementById('calculator');
-  const hero = document.querySelector('.hero');
-  const ornaments = hero.querySelector('.hero-object');
-  const pointer = document.querySelector('.pointer-orbit');
-  const nav = document.getElementById('landingNav');
-  const menu = document.getElementById('menuTrigger');
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-  let introPlayed = false;
-  let frame = 0;
-  let point;
-  let hovered;
-  let magnetic;
-  let observer;
-
-  function queueFrame() {
-    if (motion.matches && !frame) frame = requestAnimationFrame(paint);
-  }
-
-  const scene = hero.querySelector('.hero-scene');
-  const core = document.querySelector('.pointer-core');
-  const axes = {
-    stage: ['--stage-x', '--stage-y'],
-    plate: ['--plate-x', '--plate-y'],
-    photo: ['--photo-x', '--photo-y']
-  };
-  let follow;
-  let clickPulse;
-
-  function paint() {
-    frame = 0;
-    if (!landing.hidden) {
-      const rect = hero.getBoundingClientRect();
-      if (rect.bottom > 0 && rect.top < innerHeight) {
-        hero.style.setProperty('--scroll-drift', Math.max(0, -rect.top * .07).toFixed(1) + 'px');
-        if (point && point.y >= Math.max(0, rect.top) && point.y < rect.bottom) {
-          const x = (point.x - rect.left) / rect.width;
-          const y = (point.y - rect.top) / rect.height;
-          const mx = x - .5;
-          const my = y - .5;
-          hero.style.setProperty('--light-x', (x * 100).toFixed(1) + '%');
-          hero.style.setProperty('--light-y', (y * 100).toFixed(1) + '%');
-          const sceneRect = scene.getBoundingClientRect();
-          const sceneX = Math.max(0, Math.min(100, (point.x - sceneRect.left) / sceneRect.width * 100));
-          const sceneY = Math.max(0, Math.min(100, (point.y - sceneRect.top) / sceneRect.height * 100));
-          scene.style.setProperty('--scene-light-x', sceneX.toFixed(1) + '%');
-          scene.style.setProperty('--scene-light-y', sceneY.toFixed(1) + '%');
-          const positions = { stage: [mx * 14, my * 12], plate: [-mx * 27, -my * 16], photo: [-mx * 38, -my * 28] };
-          for (const [name, values] of Object.entries(positions)) {
-            axes[name].forEach((property, index) => scene.style.setProperty(property, values[index].toFixed(1) + 'px'));
-          }
-          ornaments.style.setProperty('--tilt-x', (4 - my * 22).toFixed(1) + 'deg');
-          ornaments.style.setProperty('--tilt-y', (-8 + mx * 28).toFixed(1) + 'deg');
-        }
-      }
-    }
-    if (!point) return;
-
-    if (!follow) follow = { ...point };
-    follow.x += (point.x - follow.x) * .25;
-    follow.y += (point.y - follow.y) * .25;
-    pointer.style.transform = 'translate3d(' + follow.x + 'px,' + follow.y + 'px,0)';
-    core.style.transform = 'translate3d(' + point.x + 'px,' + point.y + 'px,0)';
-    pointer.classList.add('visible');
-    pointer.classList.toggle('on-control', Boolean(hovered));
-    if (Math.abs(point.x - follow.x) + Math.abs(point.y - follow.y) > .5) queueFrame();
-  }
-
-  function clearHover() {
-    magnetic?.style.removeProperty('translate');
-    magnetic = null;
-    hovered = null;
-    for (const [element, properties] of [
-      [hero, ['--light-x', '--light-y']],
-      [scene, ['--scene-light-x', '--scene-light-y', ...Object.values(axes).flat()]],
-      [ornaments, ['--tilt-x', '--tilt-y']]
-    ]) properties.forEach(property => element.style.removeProperty(property));
-  }
-
-  function resetPointer() {
-    point = follow = null;
-    pointer.classList.remove('visible', 'on-control');
-    clickPulse?.cancel();
-    clearHover();
-  }
-
-  document.addEventListener('pointermove', event => {
-    if (!motion.matches || !mouse.matches || event.pointerType !== 'mouse') return;
-    if (event.target.closest('input:not([type="button"]),textarea,select,[contenteditable="true"]')) {
-      resetPointer();
-      return;
-    }
-    point = { x: event.clientX, y: event.clientY };
-    hovered = event.target.closest('a[href],button:not(:disabled),summary');
-    const button = hovered?.matches('.hero-primary') ? hovered : null;
-    if (magnetic && magnetic !== button) magnetic.style.removeProperty('translate');
-    magnetic = button;
-    if (magnetic) {
-      const box = magnetic.parentElement.getBoundingClientRect();
-      const dx = Math.max(-8, Math.min(8, (point.x - box.left - magnetic.offsetWidth / 2) * .13));
-      const dy = Math.max(-8, Math.min(8, (point.y - box.top - magnetic.offsetHeight / 2) * .18));
-      magnetic.style.translate = dx + 'px ' + dy + 'px';
-    }
-    queueFrame();
-  }, { passive: true });
-
-  document.addEventListener('pointerout', event => {
-    if (!event.relatedTarget) resetPointer();
-  });
-  document.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || !pointer.classList.contains('visible')) return;
-    const pulse = pointer.querySelector('span');
-    clickPulse?.cancel();
-    clickPulse = pulse.animate(
-      [{ scale: .78, opacity: .9 }, { scale: 1.9, opacity: 0 }],
-      { duration: 420, easing: 'cubic-bezier(.2,.6,.3,1)' }
-    );
-  }, { passive: true });
-  window.addEventListener('blur', resetPointer);
-  window.addEventListener('scroll', () => {
-    clearHover();
-    if (!landing.hidden) queueFrame();
-  }, { passive: true });
-
-  function observeSections() {
-    if (!motion.matches || !('IntersectionObserver' in window) || observer) return;
-    observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove('pending-reveal');
-          observer.unobserve(entry.target);
-        }
-      }
-    }, { threshold: 0, rootMargin: '0px 0px -9% 0px' });
-    landing.querySelectorAll('section:not(.hero) > .landing-wrap').forEach(section => {
-      if (section.getBoundingClientRect().top >= innerHeight) {
-        section.classList.add('scroll-reveal', 'pending-reveal');
-        observer.observe(section);
-      }
-    });
-  }
-
-  function screenChanged(initial = false) {
-    resetPointer();
-    if (!motion.matches) return;
-    if (!landing.hidden) {
-      if (!introPlayed && initial && window.scrollY < innerHeight * .2) {
-        document.documentElement.classList.add('cinema-intro');
-        setTimeout(() => document.documentElement.classList.remove('cinema-intro'), 1700);
-      }
-      introPlayed = true;
-      observeSections();
-      queueFrame();
-    }
-    if (!initial) {
-      const target = landing.hidden ? calculator.querySelector('main') : hero.querySelector('.hero-copy');
-      target.classList.remove('cinematic-enter');
-      requestAnimationFrame(() => target.classList.add('cinematic-enter'));
-    }
-  }
-
-  motion.addEventListener('change', () => {
-    if (!motion.matches) {
-      resetPointer();
-      cancelAnimationFrame(frame);
-      frame = 0;
-      document.documentElement.classList.remove('cinema-intro');
-      observer?.disconnect();
-      observer = undefined;
-      landing.querySelectorAll('.pending-reveal').forEach(section => section.classList.remove('pending-reveal'));
-    } else if (!landing.hidden) observeSections();
-  });
-  mouse.addEventListener('change', resetPointer);
-  window.addEventListener('leylimon:screen', event => {
-    screenChanged();
-    markCurrent(event.detail.target?.id || 'overview');
-  });
-  screenChanged(true);
-
-  nav.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || getComputedStyle(menu).display === 'none') return;
-    const heading = document.getElementById(link.hash.slice(1))?.querySelector('h2');
-    heading?.setAttribute('tabindex', '-1');
-    heading?.focus({ preventScroll: true });
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
-      nav.classList.remove('open');
-      menu.setAttribute('aria-expanded', 'false');
-      menu.focus();
-    }
-  });
-
-  const appLinks = [...calculator.querySelectorAll('.navigation a')];
-  function markCurrent(id) {
-    appLinks.forEach(link => {
-      if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  markCurrent(appLinks.some(link => link.hash === location.hash) ? location.hash.slice(1) : 'overview');
-  calculator.querySelector('.navigation').addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (link) markCurrent(link.hash.slice(1));
-  });
-})();
-
-</script></body></html>
-
+    <section id="davam" class="closing reveal">
+      <img src="assets/studio.webp" width="1200" height="801" alt="" loading="lazy" decoding="async">
+      <div class="wrap"><h2>Bu gündən başlayın.</h2><button class="action" type="button" data-open-app data-magnetic>Kalkulyatoru aç <i class="arrow" aria-hidden="true"></i></button></div>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <a class="brand" href="#giris" aria-label="Leylimon — yuxarı"><img class="brand-mark" src="assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></a>
+    <a href="tel:+994702937301">+994 70 293 73 01</a><small>© <span id="footerYear"></span> Leylimon</small>
+    <a href="#giris" class="text-action">Yuxarı <span aria-hidden="true">↑</span></a>
+  </footer>
+</div>
+<div id="calculator" hidden><header><div><div class="top"><div class="brand"><img class="brand-mark" src="assets/mark.svg" width="42" height="38" alt=""><span>Leylimon</span></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Rəng rejimini dəyiş">◐ Rejim</button></div><button id="showLanding" class="return-intro">Tanıtım səhifəsi</button><nav class="navigation" aria-label="Əsas menyu"><a href="#overview">İcmal</a><a href="#operation-list">Əməliyyatlar</a><a href="#budget-panel">Büdcə</a><a href="#settings">Ayarlar</a></nav></div></header><main id="overview" tabindex="-1"><div class="finance-banner"><div><h1>Maliyyə icmalı</h1></div></div><div class="toolbar"><div class="month"><button id="prev" aria-label="Əvvəlki ay">‹</button><div class="month-field"><input type="month" id="month" aria-label="Ay seçin"><span id="monthLabel" aria-hidden="true"></span></div><button id="next" aria-label="Növbəti ay">›</button></div><button class="primary" id="add">+ Əməliyyat əlavə et</button></div><div class="cards" id="cards"></div><div class="grid"><section class="panel"><div class="section-head"><div><h2>Hara getdi?</h2><p class="sub">Seçilmiş ay üzrə kateqoriyalar</p></div></div><div id="breakdown"></div></section><section class="panel" id="budget-panel"><div class="section-head"><div><h2>Aylıq büdcə</h2><p class="sub">Limitlərinizi və xərclərinizi izləyin</p></div><svg class="budget-art" aria-hidden="true" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="49" cy="42" rx="32" ry="23" fill="var(--soft)"/><path d="M21 36l-9 2v13l10 2M31 62l-2 8h9l4-6m22-1 3 7h9l-3-12M70 25l5-10-15 5M38 19h20M80 39q12-5 9-13"/><circle cx="69" cy="38" r="2" fill="currentColor" stroke="none"/><path d="M43 26h15"/></svg></div><div id="budgets"></div></section></div><section class="panel list" id="operation-list"><div class="section-head"><div><h2>Son əməliyyatlar</h2><p class="sub">Bütün qeydləriniz bir yerdə</p></div><span id="count" class="muted"></span></div><div class="filters"><input type="month" id="filterMonth" aria-label="Ay üzrə filtr"><select id="filterType" aria-label="Növ üzrə filtr"><option value="">Bütün növlər</option><option value="expense">Məxaric</option><option value="income">Mədaxil</option></select><select id="filterCategory" aria-label="Kateqoriya üzrə filtr"></select><input id="search" placeholder="Qeyddə axtar..." aria-label="Qeyddə axtar"></div><div id="transactions"></div></section><details class="panel settings" id="settings"><summary>Parametrlər və məlumatlar</summary><div class="settings-content"><div><h3>Başlanğıc məbləğ</h3><label>Məbləğ (₼)<input id="opening" inputmode="decimal" placeholder="0,00"></label><button id="saveOpening" class="small" style="margin-top:10px">Yadda saxla</button><h3>Məlumatlar</h3><div class="row"><button id="backup" class="small">Ehtiyat nüsxə yüklə</button><button id="restore" class="small">Nüsxəni bərpa et</button><button id="csv" class="small">CSV ixrac et</button><input id="file" type="file" accept=".json,application/json" hidden></div><p class="notice">Məlumatlar yalnız bu brauzerdə saxlanır. Brauzer məlumatları təmizlənsə, onlar itə bilər. Ehtiyat nüsxə saxlayın.</p></div><div><h3>Kateqoriyalar</h3><label>Növ<select id="catType"><option value="expense">Məxaric</option><option value="income">Mədaxil</option></select></label><div class="row" style="margin-top:10px"><input id="catName" placeholder="Yeni kateqoriya" style="flex:1;min-width:120px"><button id="addCat" class="small">Əlavə et</button></div><div id="catList"></div></div><div><h3>Aylıq xərc limitləri</h3><p class="note">Limitlər seçilmiş aya aiddir. Boş və ya 0 limitin silinməsi deməkdir.</p><div id="limitSettings"></div><button id="saveLimits" class="small">Limitləri yadda saxla</button></div></div></details></main><button class="floating-add" id="quickAdd" aria-label="Yeni əməliyyat əlavə et">+</button><dialog id="dialog" aria-labelledby="formTitle"><form id="form" class="modal"><h2 id="formTitle">Yeni əməliyyat</h2><div class="formgrid"><label>Növ<select id="type"><option value="expense">Məxaric</option><option value="income">Mədaxil</option></select></label><label>Məbləğ (₼)<input id="amount" inputmode="decimal" placeholder="0,00" required></label><div class="wide"><label for="category">Kateqoriya</label><select id="category" hidden></select><div id="categoryButtons" class="cat-buttons" role="group" aria-label="Kateqoriya seçimi"></div></div><label>Tarix<input type="date" id="date" required></label><label class="wide">Qeyd <span class="muted">(istəyə bağlı)</span><input id="note" maxlength="300" placeholder="Məsələn, həftəlik alış-veriş"></label></div><p id="error" class="error" role="alert"></p><div class="row"><button type="button" id="cancel">Ləğv et</button><button class="primary" type="submit">Yadda saxla</button></div></form></dialog></div>
+</body>
+</html>
