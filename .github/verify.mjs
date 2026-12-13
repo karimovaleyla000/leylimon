@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { setTimeout as wait } from 'node:timers/promises'
 import { createServer } from 'node:http'
 import { chromium } from 'playwright'
 
@@ -14,6 +15,28 @@ const server = createServer(async (request, response) => {
 })
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
 const origin = process.env.VERIFY_URL || 'http://127.0.0.1:' + server.address().port
+if (process.env.VERIFY_URL) {
+  const expected = await readFile('index.html')
+  let matched = false
+  for (let attempt = 0; attempt < 24; attempt++) {
+    try {
+      const response = await fetch(new URL('?release-check=' + attempt, origin), { cache: 'no-store', signal: AbortSignal.timeout(8000) })
+      if (response.ok && expected.equals(Buffer.from(await response.arrayBuffer()))) {
+        console.log('LIVE: HTTP ' + response.status + ' and exact release HTML bytes')
+        matched = true
+        break
+      }
+    } catch (error) { if (attempt === 23) console.log(String(error)) }
+    await wait(5000)
+  }
+  assert.ok(matched, 'Render did not serve the expected release')
+  for (const asset of ['hero.webp', 'workspace.webp']) {
+    const response = await fetch(new URL(asset, origin))
+    const expectedAsset = await readFile(asset)
+    assert.ok(response.ok && /image\/webp/i.test(response.headers.get('content-type')) && expectedAsset.equals(Buffer.from(await response.arrayBuffer())), 'Render asset ' + asset)
+    console.log('LIVE asset: ' + asset + ' (' + expectedAsset.length + ' bytes)')
+  }
+}
 const browser = await chromium.launch()
 await mkdir('captures', { recursive: true })
 const errors = []
@@ -131,6 +154,8 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
   assert.equal(await page.locator('#transactions .transaction').count(), 2)
   assert.equal(amount(await page.locator('#cards .card:first-child strong').innerText()), 39.90)
+  await page.evaluate(() => scrollTo({top:0, behavior:'instant'}))
+  await page.waitForTimeout(500)
   await capture(page, 'dashboard')
   await page.locator('#showLanding').click()
   assert.equal(await page.locator(':focus').getAttribute('id'), 'hero-title')
