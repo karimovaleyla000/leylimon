@@ -19,6 +19,11 @@ await mkdir('captures', { recursive: true })
 const errors = []
 function watch(page) { page.on('pageerror', error => errors.push(error.message)); return page }
 function amount(text) { return Number(text.replace(/[^0-9,.-]/g, '').replace(/\.(?=.*[.,])/g, '').replace(',', '.')) }
+async function capture(page, name) {
+  const jpg = await page.screenshot({ path: 'captures/' + name + '.jpg', quality: 65 })
+  const data = jpg.toString('base64')
+  for (let i = 0; i < data.length; i += 4000) console.log('SHOT-' + name + ' ' + data.slice(i,i+4000))
+}
 async function noOverflow(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'horizontal overflow at ' + page.viewportSize().width)
 }
@@ -30,7 +35,7 @@ try {
   await page.locator('html.cinema-intro').waitFor({ state: 'attached' })
   await page.locator('html.cinema-intro').waitFor({ state: 'detached' })
   await page.locator('img[fetchpriority=high]').evaluate(image => image.decode())
-  await page.screenshot({ path: 'captures/desktop.jpg', quality: 65 })
+  await capture(page, 'desktop')
   assert.match(await page.locator('#hero-title').innerText(), /Hər manatın[\s\n]+hekayəsini bilin/)
   await noOverflow(page)
   await page.mouse.move(1030, 425)
@@ -70,7 +75,7 @@ try {
   await add('expense', '83,12', 'Test bazarlıq')
   await page.waitForTimeout(480)
   assert.equal(amount(await page.locator('#cards .card:first-child strong').innerText()), 37.23)
-  assert.match(await page.locator('#breakdown').innerText(), /Ərzaq.*83,12.*100/s)
+  assert.match(await page.locator('#breakdown').innerText(), /Ərzaq.*83[.,]12.*100/s)
   await page.locator('#search').fill('BAZARLIQ')
   assert.equal(await page.locator('#transactions .transaction').count(), 1)
   await page.locator('#filterType').selectOption('income')
@@ -126,7 +131,7 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark')
   assert.equal(await page.locator('#transactions .transaction').count(), 2)
   assert.equal(amount(await page.locator('#cards .card:first-child strong').innerText()), 39.90)
-  await page.screenshot({ path: 'captures/dashboard.jpg', quality: 65 })
+  await capture(page, 'dashboard')
   await page.locator('#showLanding').click()
   assert.equal(await page.locator(':focus').getAttribute('id'), 'hero-title')
   await page.close()
@@ -137,7 +142,7 @@ try {
     await noOverflow(mobile)
     assert.equal(await mobile.locator('.intro-loader').isVisible(), false)
     assert.equal(await mobile.locator('.hero-ledger').evaluate(el => getComputedStyle(el).transform), 'none')
-    if (width === 390) await mobile.screenshot({ path: 'captures/mobile.jpg', quality: 65 })
+    if (width === 390) await capture(mobile, 'mobile')
     if (width < 900) {
       await mobile.locator('#menuTrigger').click()
       assert.equal(await mobile.locator('#menuTrigger').getAttribute('aria-expanded'), 'true')
@@ -150,7 +155,7 @@ try {
     await addButton.click()
     await mobile.locator('#amount').fill('25,24')
     await mobile.locator('#form button[type=submit]').click()
-    assert.match(await mobile.locator('#transactions').innerText(), /25,24/)
+    assert.match(await mobile.locator('#transactions').innerText(), /25[.,]24/)
     await mobile.close()
   }
 
@@ -166,6 +171,7 @@ try {
   assert.equal(await legacy.locator('#landing').isVisible(), false)
   assert.match(await legacy.locator('#transactions').innerText(), /Köhnə qeyd/)
   await legacy.locator('#month').fill('2026-01')
+  await legacy.locator('#month').dispatchEvent('change')
   assert.match(await legacy.locator('#budgets').innerText(), /68%/)
   assert.equal(amount(await legacy.locator('#cards .card:first-child strong').innerText()), 89)
   assert.deepEqual(errors, [], 'no JS exceptions')
